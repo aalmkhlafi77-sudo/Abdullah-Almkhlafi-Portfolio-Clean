@@ -74,6 +74,7 @@
   const image = document.getElementById('qr-image');
   const contactImage = image.getAttribute('src');
   const qrCaption = document.getElementById('qr-caption');
+  const qrCaptionEn = document.getElementById('qr-caption-en');
   const download = document.getElementById('qr-download');
   const showPage = document.getElementById('show-page');
   const showContact = document.getElementById('show-contact');
@@ -83,7 +84,8 @@
     image.alt = isPage ? 'رمز QR لفتح البطاقة على الويب' : 'رمز QR لبيانات جهة الاتصال';
     download.href = image.src;
     download.download = isPage ? 'abdullah-card-qr.png' : 'abdullah-contact-qr.png';
-    qrCaption.textContent = isPage ? 'امسح الرمز بكاميرا الجوال لفتح هذه البطاقة.' : 'امسح الرمز بكاميرا الجوال لقراءة بيانات جهة الاتصال.';
+    qrCaption.textContent = isPage ? 'امسح الرمز لفتح البطاقة.' : 'امسح الرمز لقراءة بيانات جهة الاتصال.';
+    qrCaptionEn.textContent = isPage ? 'Scan to open the card.' : 'Scan to read the contact details.';
     showPage.setAttribute('aria-pressed', String(isPage));
     showContact.setAttribute('aria-pressed', String(!isPage));
   }

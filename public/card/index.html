@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101e32">
+  <meta name="theme-color" content="#060b10">
   <meta name="description" content="بطاقة عبدالله المخلافي، شركة اليحيى للتجارة. اتصل، راسل، أو احفظ جهة الاتصال بالعربية والإنجليزية.">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="عبدالله المخلافي | Abdullah Almkhlafi">
@@ -26,63 +26,74 @@
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L4 20.5l1.3-4.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 10c.6 2.4 2.6 4.4 5 5"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
     <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5m0-8v.2m4 8v-5m0 2a2 2 0 0 1 4 0v3"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm12 0h3v3h3m-6 3v-3m6-3v-2m-9 0v-2"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M17 17 7 7m0 8V7h8"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
   </svg>
   <main class="page">
-    <header class="masthead">
-      <a class="brand" href="https://al-yahyaa.com" aria-label="موقع شركة اليحيى للتجارة">
-        <img src="assets/company.webp" width="52" height="60" alt="">
-        <span>شركة اليحيى للتجارة <small lang="en" dir="ltr">Al Yahya Trading Company</small></span>
-      </a>
-      <span class="location"><svg><use href="#i-pin"/></svg>الرياض، السعودية</span>
-    </header>
-
-    <section class="hero" aria-labelledby="name">
-      <div class="identity">
-        <h1 id="name">عبدالله المخلافي</h1>
-        <p class="english-name" lang="en" dir="ltr">Abdullah Almkhlafi</p>
+    <header class="hero">
+      <section class="company" aria-labelledby="company-name">
+        <div class="brand">
+          <img src="assets/company.webp" width="60" height="72" alt="">
+          <div>
+            <h2 id="company-name">شركة اليحيى للتجارة</h2>
+            <span class="en" lang="en" dir="ltr">Al Yahya Trading Company</span>
+          </div>
+        </div>
+        <p class="location"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>الرياض، <bdi>KSA</bdi><small lang="en" dir="ltr">Riyadh, KSA</small></span></p>
+        <div class="company-links">
+          <a class="contact-link" href="https://al-yahyaa.com"><span class="icon"><svg aria-hidden="true"><use href="#i-web"/></svg></span><span><span class="link-label">موقع الشركة <small lang="en">Company website</small></span><bdi dir="ltr">al-yahyaa.com</bdi></span><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="contact-link" href="mailto:g@al-yahya.org"><span class="icon"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span><span class="link-label">بريد الشركة <small lang="en">Company email</small></span><bdi dir="ltr">g@al-yahya.org</bdi></span><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </section>
+      <section class="identity" aria-labelledby="name">
+        <div class="portrait">
+          <div class="emblem"><img src="assets/emblem.webp" width="510" height="470" alt=""></div>
+          <div>
+            <h1 id="name">عبدالله المخلافي</h1>
+            <p class="english-name" lang="en" dir="ltr">Abdullah Almkhlafi</p>
+          </div>
+        </div>
         <div class="actions">
-          <a class="button primary" href="contact" type="text/vcard" download="abdullah-almkhlafi.vcf"><svg><use href="#i-save"/></svg>حفظ جهة الاتصال</a>
-          <button class="button secondary" id="share" type="button" hidden><svg><use href="#i-share"/></svg>مشاركة البطاقة</button>
-          <a class="button secondary" id="preview-qr" href="#qr"><span class="qr-glyph" aria-hidden="true">▦</span>عرض رمز QR</a>
+          <a class="button primary" href="contact" type="text/vcard" download="abdullah-almkhlafi.vcf"><svg aria-hidden="true"><use href="#i-save"/></svg><span>حفظ جهة الاتصال<small lang="en" dir="ltr">Save contact</small></span></a>
+          <button class="button secondary" id="share" type="button" hidden><svg aria-hidden="true"><use href="#i-share"/></svg><span>مشاركة البطاقة<small lang="en" dir="ltr">Share card</small></span></button>
+          <a class="button secondary" id="preview-qr" href="#qr"><svg aria-hidden="true"><use href="#i-qr"/></svg><span>عرض رمز QR<small lang="en" dir="ltr">Show QR</small></span></a>
         </div>
         <p class="status" id="share-status" aria-live="polite"></p>
-      </div>
-      <div class="emblem"><img src="assets/emblem.webp" width="510" height="470" alt="شعار عبدالله المخلافي الشخصي"></div>
-    </section>
+      </section>
+    </header>
 
     <div class="details">
       <section class="panel contacts" aria-labelledby="contacts-heading">
-        <h2 id="contacts-heading">التواصل</h2>
+        <h2 id="contacts-heading">التواصل الشخصي <span class="en" lang="en" dir="ltr">Personal contacts</span></h2>
         <ul class="contact-list">
           <li class="phone-row">
-            <a class="contact-link" href="tel:+966502256161"><span class="icon"><svg><use href="#i-phone"/></svg></span><span>الجوال السعودي<bdi dir="ltr">+966 50 225 6161</bdi></span></a>
-            <a class="whatsapp" href="https://wa.me/966502256161" aria-label="واتساب الرقم السعودي"><svg><use href="#i-chat"/></svg>واتساب</a>
+            <a class="contact-link" href="tel:+966502256161"><span class="icon"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><span><span class="link-label">الجوال <small lang="en">Mobile</small> <span class="country" lang="en" dir="ltr">KSA</span></span><bdi dir="ltr">+966 50 225 6161</bdi></span></a>
+            <a class="whatsapp" href="https://wa.me/966502256161" aria-label="واتساب KSA"><svg aria-hidden="true"><use href="#i-chat"/></svg><span lang="en">WhatsApp</span></a>
           </li>
           <li class="phone-row">
-            <a class="contact-link" href="tel:+905313290560"><span class="icon"><svg><use href="#i-phone"/></svg></span><span>الجوال التركي<bdi dir="ltr">+90 531 329 0560</bdi></span></a>
-            <a class="whatsapp" href="https://wa.me/905313290560" aria-label="واتساب الرقم التركي"><svg><use href="#i-chat"/></svg>واتساب</a>
+            <a class="contact-link" href="tel:+905313290560"><span class="icon"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><span><span class="link-label">الجوال <small lang="en">Mobile</small> <span class="country" lang="en" dir="ltr">TR</span></span><bdi dir="ltr">+90 531 329 0560</bdi></span></a>
+            <a class="whatsapp" href="https://wa.me/905313290560" aria-label="واتساب TR"><svg aria-hidden="true"><use href="#i-chat"/></svg><span lang="en">WhatsApp</span></a>
           </li>
-          <li><a class="contact-link" href="mailto:a.almkhlafi77@gmail.com"><span class="icon"><svg><use href="#i-mail"/></svg></span><span>البريد الشخصي<bdi dir="ltr">a.almkhlafi77@gmail.com</bdi></span><svg class="arrow"><use href="#i-arrow"/></svg></a></li>
-          <li><a class="contact-link" href="mailto:g@al-yahya.org"><span class="icon"><svg><use href="#i-mail"/></svg></span><span>بريد الشركة<bdi dir="ltr">g@al-yahya.org</bdi></span><svg class="arrow"><use href="#i-arrow"/></svg></a></li>
-          <li><a class="contact-link" href="https://almkhlafi.carpetbazar.org"><span class="icon"><svg><use href="#i-web"/></svg></span><span>الموقع الشخصي<bdi dir="ltr">almkhlafi.carpetbazar.org</bdi></span><svg class="arrow"><use href="#i-arrow"/></svg></a></li>
-          <li><a class="contact-link" href="https://al-yahyaa.com"><span class="icon"><svg><use href="#i-web"/></svg></span><span>موقع الشركة<bdi dir="ltr">al-yahyaa.com</bdi></span><svg class="arrow"><use href="#i-arrow"/></svg></a></li>
-          <li><a class="contact-link" href="https://github.com/aalmkhlafi77-sudo"><span class="icon"><svg><use href="#i-web"/></svg></span><span lang="en">GitHub<bdi dir="ltr">github.com/aalmkhlafi77-sudo</bdi></span><svg class="arrow"><use href="#i-arrow"/></svg></a></li>
-          <li><a class="contact-link" href="https://www.linkedin.com/in/abdullah-almkhlaf-b7b493177/"><span class="icon"><svg><use href="#i-web"/></svg></span><span lang="en">LinkedIn<bdi dir="ltr">linkedin.com/in/abdullah-almkhlaf-b7b493177</bdi></span><svg class="arrow"><use href="#i-arrow"/></svg></a></li>
+          <li><a class="contact-link" href="mailto:a.almkhlafi77@gmail.com"><span class="icon"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span><span class="link-label">البريد الشخصي <small lang="en">Personal email</small></span><bdi dir="ltr">a.almkhlafi77@gmail.com</bdi></span><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a class="contact-link" href="https://almkhlafi.carpetbazar.org"><span class="icon"><svg aria-hidden="true"><use href="#i-web"/></svg></span><span><span class="link-label">الموقع الشخصي <small lang="en">Portfolio</small></span><bdi dir="ltr">almkhlafi.carpetbazar.org</bdi></span><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a class="contact-link" href="https://github.com/aalmkhlafi77-sudo"><span class="icon"><svg aria-hidden="true"><use href="#i-code"/></svg></span><span><span class="link-label">جيت هاب <small lang="en">GitHub</small></span><bdi dir="ltr">github.com/aalmkhlafi77-sudo</bdi></span><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a class="contact-link" href="https://www.linkedin.com/in/abdullah-almkhlaf-b7b493177/"><span class="icon"><svg aria-hidden="true"><use href="#i-network"/></svg></span><span><span class="link-label">لينكد إن <small lang="en">LinkedIn</small></span><bdi dir="ltr">linkedin.com/in/abdullah-almkhlaf-b7b493177</bdi></span><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         </ul>
       </section>
 
       <section class="panel qr-panel" id="qr" aria-labelledby="qr-heading">
-        <h2 id="qr-heading">رمز QR</h2>
+        <h2 id="qr-heading">رمز QR <span class="en" lang="en" dir="ltr">QR code</span></h2>
         <div class="qr-options" id="qr-options" role="group" aria-label="نوع رمز QR" hidden>
-          <button id="show-page" type="button" aria-pressed="false">فتح البطاقة</button>
-          <button id="show-contact" type="button" aria-pressed="true">حفظ الاتصال</button>
+          <button id="show-page" type="button" aria-pressed="false">فتح البطاقة<small lang="en" dir="ltr">Open card</small></button>
+          <button id="show-contact" type="button" aria-pressed="true">حفظ الاتصال<small lang="en" dir="ltr">Save contact</small></button>
         </div>
         <div class="qr-paper"><img src="assets/contact-qr.png" id="qr-image" width="220" height="220" alt="رمز QR لبيانات جهة الاتصال"></div>
-        <p class="qr-caption" id="qr-caption" aria-live="polite">امسح الرمز بكاميرا الجوال لقراءة بيانات جهة الاتصال.</p>
-        <a class="utility" id="qr-download" href="assets/contact-qr.png" download="abdullah-contact-qr.png"><svg><use href="#i-download"/></svg>تنزيل الرمز</a>
-        <button class="utility" id="copy" type="button" hidden><svg><use href="#i-copy"/></svg>نسخ رابط البطاقة</button>
+        <p class="qr-caption" aria-live="polite"><span id="qr-caption">امسح الرمز لقراءة بيانات جهة الاتصال.</span><span class="en" id="qr-caption-en" lang="en" dir="ltr">Scan to read the contact details.</span></p>
+        <a class="utility" id="qr-download" href="assets/contact-qr.png" download="abdullah-contact-qr.png"><svg aria-hidden="true"><use href="#i-download"/></svg><span>تنزيل الرمز<small lang="en" dir="ltr">Download QR</small></span></a>
+        <button class="utility" id="copy" type="button" hidden><svg aria-hidden="true"><use href="#i-copy"/></svg><span>نسخ الرابط<small lang="en" dir="ltr">Copy link</small></span></button>
         <p class="status" id="copy-status" aria-live="polite"></p>
         <input type="url" id="public-link" readonly aria-label="رابط البطاقة للنسخ اليدوي" dir="ltr" hidden>
       </section>
