@@ -51,14 +51,14 @@ export const createApp = (deps: CreateAppDependencies): Express => {
   app.use('/api/admin', deps.adminRouter);
   app.use('/api/admin', deps.mediaRouter);
   app.use('/media', express.static(deps.uploadRoot, { index: false, immutable: true, maxAge: '1y' }));
-  app.use('/card', express.static(path.join(deps.distDir, 'card'), {
-    setHeaders: (res, filePath) => {
-      if (path.extname(filePath) === '.vcf') {
-        res.setHeader('Content-Type', 'text/vcard; charset=utf-8');
-        res.setHeader('Content-Disposition', 'attachment; filename="abdullah-almkhlafi.vcf"');
-      }
-    },
-  }));
+  const cardDir = path.join(deps.distDir, 'card');
+  app.get('/card/contact', (_req, res) => {
+    const file = 'abdullah-almkhlafi.vcf';
+    res.download(path.join(cardDir, file), file, {
+      headers: { 'Content-Type': 'text/vcard; charset=utf-8' },
+    });
+  });
+  app.use('/card', express.static(cardDir));
   app.use(express.static(deps.distDir, { index: false }));
 
   app.get('*', (req, res, next) => {

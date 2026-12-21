@@ -47,8 +47,8 @@ test('public content remains readable through the public API namespace', async (
 test('serves the card directory and downloads its UTF-8 contact card', async () => {
   const app = makeApp({ distDir: path.resolve('public') });
   await request(app).get('/card').expect(301).expect('Location', '/card/');
-  await request(app).get('/card/').expect(200).expect(/id="qr-image"/);
-  await request(app).get('/card/abdullah-almkhlafi.vcf')
+  await request(app).get('/card/').expect(200).expect(/href="contact"[^>]+download="abdullah-almkhlafi\.vcf"/);
+  await request(app).get('/card/contact')
     .expect(200)
     .expect('Content-Type', 'text/vcard; charset=utf-8')
     .expect('Content-Disposition', 'attachment; filename="abdullah-almkhlafi.vcf"')
