@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import path from 'node:path';
 import test from 'node:test';
 
 import { Router } from 'express';
@@ -41,6 +42,17 @@ test('public content remains readable through the public API namespace', async (
   const response = await request(makeApp()).get('/api/public/content');
   assert.equal(response.status, 200);
   assert.deepEqual(response.body, { published: true });
+});
+
+test('serves the card directory and downloads its UTF-8 contact card', async () => {
+  const app = makeApp({ distDir: path.resolve('public') });
+  await request(app).get('/card').expect(301).expect('Location', '/card/');
+  await request(app).get('/card/').expect(200).expect(/id="qr-image"/);
+  await request(app).get('/card/abdullah-almkhlafi.vcf')
+    .expect(200)
+    .expect('Content-Type', 'text/vcard; charset=utf-8')
+    .expect('Content-Disposition', 'attachment; filename="abdullah-almkhlafi.vcf"')
+    .expect(/FN:عبدالله المخلافي \| Abdullah Almkhlafi/);
 });
 
 test('browser policy permits trusted video embeds and HTTPS media without opening script sources', async () => {
