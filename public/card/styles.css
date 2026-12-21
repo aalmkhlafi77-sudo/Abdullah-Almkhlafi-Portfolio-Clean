@@ -84,7 +84,11 @@ svg {
 .company { border-inline-end: 1px solid var(--edge); }
 .brand, .location, .portrait { display: flex; align-items: center; gap: 14px; }
 .brand img { width: clamp(42px, 5.5vw, 58px); height: auto; flex-shrink: 0; }
-.brand h2 { margin: 0; color: var(--gold); }
+.brand h2 {
+  margin: 0 0 5px;
+  color: var(--gold);
+  font: 760 clamp(18px, 2.4vw, 25px)/1.45 var(--body-font);
+}
 h2 { margin: 0 0 12px; font: 700 25px/1.3 var(--display-font); }
 .en { display: block; color: var(--muted); font: 500 12px/1.4 var(--body-font); }
 .brand .en, .location small, .english-name, .contacts .en { text-align: right; }
@@ -97,10 +101,11 @@ h2 { margin: 0 0 12px; font: 700 25px/1.3 var(--display-font); }
 
 .identity { padding-inline-start: clamp(25px, 4.2vw, 52px); }
 .portrait { gap: clamp(12px, 2.4vw, 27px); margin-bottom: 20px; }
+.personal-name { min-width: 0; }
 .emblem { flex: 0 0 clamp(72px, 10vw, 119px); min-width: 65px; }
 .emblem img { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 12px #020b17ab); }
-h1 { margin: 0; color: var(--text); font: 700 clamp(33px, 4.3vw, 50px)/1.26 var(--display-font); }
-.english-name { margin: 0; color: var(--ice); font: 600 clamp(24px, 3.7vw, 42px)/1.08 'Cormorant Garamond', Georgia, serif; }
+h1 { margin: 0; color: var(--text); font: 760 clamp(28px, 4.05vw, 48px)/1.38 var(--body-font); }
+.english-name { margin: 3px 0 0; color: var(--ice); font: 600 clamp(23px, 3.55vw, 40px)/1.15 'Cormorant Garamond', Georgia, serif; }
 .actions { display: flex; flex-wrap: wrap; gap: 9px; }
 .button {
   display: inline-flex;
@@ -133,7 +138,7 @@ h1 { margin: 0; color: var(--text); font: 700 clamp(33px, 4.3vw, 50px)/1.26 var(
 .contact-link > span:nth-child(2) { min-width: 0; }
 .link-label { display: flex; align-items: center; flex-wrap: wrap; gap: 1px 6px; }
 .link-label small { color: var(--muted); font-size: 11px; font-weight: 500; }
-.contact-link bdi { display: block; width: fit-content; max-width: 100%; overflow-wrap: anywhere; color: var(--muted); font-size: 12px; font-weight: 520; margin-top: 2px; }
+.contact-link bdi { display: block; width: fit-content; max-width: 100%; overflow-wrap: anywhere; text-align: right; color: var(--muted); font-size: 12px; font-weight: 520; margin-top: 2px; }
 .country {
   padding: 1px 6px;
   border: 1px solid #bce8f454;
@@ -170,7 +175,13 @@ h1 { margin: 0; color: var(--text); font: 700 clamp(33px, 4.3vw, 50px)/1.26 var(
   .company-links .icon svg { width: 15px; }
   .company-links .arrow { display: none; }
   .location { margin: 9px 0 8px; }
-  .portrait { margin-bottom: 14px; }
+  .identity { text-align: center; }
+  .portrait { flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .emblem { flex: none; width: clamp(62px, 18vw, 93px); }
+  h1 { font-size: clamp(20px, 7.8vw, 42px); }
+  .english-name { text-align: center; }
+  .actions { justify-content: center; }
+  .button small { text-align: center; }
   .details { margin-top: 12px; gap: 12px; }
   .contacts, .qr-panel { grid-column: auto; grid-row: auto; }
   .panel { padding: 16px; }
@@ -178,8 +189,6 @@ h1 { margin: 0; color: var(--text); font: 700 clamp(33px, 4.3vw, 50px)/1.26 var(
 @media (max-width: 380px) {
   .company, .identity { padding: 14px; }
   h2 { font-size: 22px; }
-  .portrait { gap: 9px; }
-  .emblem { flex-basis: 63px; min-width: 55px; }
   .button { padding-inline: 8px; font-size: 12px; }
   .contact-link { gap: 7px; }
   .contact-link bdi { font-size: 11px; }
