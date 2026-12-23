@@ -194,3 +194,44 @@ h1 { margin: 0; color: var(--text); font: 760 clamp(28px, 4.05vw, 48px)/1.38 var
   .contact-link bdi { font-size: 11px; }
   .whatsapp { padding-inline: 6px; font-size: 10px; }
 }
+
+/* Draft 02: calligraphic display, restrained gold and original assets. */
+:root { --gold:#e8c484; --ice:#c6e8f4; --edge:#82b8d057; }
+body { background: radial-gradient(ellipse at 15% 95%,#123e58 0,transparent 50%),linear-gradient(150deg,#030e19,#071a2a 65%,#102d49); }
+.hero,.panel { background:linear-gradient(145deg,#071927f5,#0b273bf0); border-color:#88bdd459; box-shadow:0 16px 48px #0006; }
+h1,.brand h2 { font-family:'El Messiri','Noto Arabic',sans-serif; font-weight:700; }
+h1 {color:#fffcf3; font-size:clamp(30px,4.05vw,48px)}
+.brand h2 {color:var(--gold); font-size:clamp(20px,2.4vw,26px)}
+.english-name {color:#d0e9f0}
+.icon {background:linear-gradient(145deg,#17405a,#102d40);color:#cfebf1;border-color:#94cee342}
+.whatsapp {background:#174441;color:#d9f9ec}
+.contact-list li+li {border-color:#97c9dc2b}
+.qr-paper {padding:9px;background:#fff}
+/* Option 02: a visibly distinct, calligraphic identity treatment. */
+@font-face{font-family:'Naskh Display';src:url('assets/naskh-regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Naskh Display';src:url('assets/naskh-bold.ttf') format('truetype');font-weight:700;font-display:swap}
+:root{--gold:#efd095;--ice:#c5e4f5;--muted:#c3d8e6;--edge:#8ec4e15b}
+body{background:radial-gradient(ellipse at 80% 7%,#115c8b88,transparent 34%),radial-gradient(ellipse at 13% 86%,#12456999,transparent 40%),linear-gradient(145deg,#020d18,#061b2d 70%,#0a2842)}
+.page{width:min(calc(100% - 48px),1280px);padding-block:36px 54px}
+.hero{position:relative;overflow:hidden;min-height:330px;grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);border-radius:26px;background:radial-gradient(ellipse at 5% 105%,#0069a45c,transparent 42%),linear-gradient(135deg,#061321,#07233a 75%,#093351)}
+.hero::before{content:'';position:absolute;top:-60px;right:-10px;width:30%;height:100px;border-bottom:3px solid #dcb46c;transform:rotate(9deg);border-radius:50%;pointer-events:none;opacity:.85}
+.hero::after{content:'';position:absolute;bottom:-73px;left:-5px;width:38%;height:95px;border-top:3px solid #dcb46c;transform:rotate(7deg);border-radius:50%;pointer-events:none;opacity:.8}
+.company,.identity{padding:32px clamp(25px,4vw,55px);position:relative;z-index:1}
+.company{border-inline-end:1px solid #dfbd7770}
+.identity{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.portrait{width:100%;justify-content:center;gap:20px}.emblem{flex-basis:clamp(78px,9vw,120px)}
+.personal-name{text-align:center}.personal-name h1,.brand h2{font-family:'Naskh Display',serif;line-height:1.55;font-weight:700}
+.personal-name h1{font-size:clamp(38px,4.7vw,67px);color:#fffdf6;white-space:nowrap}
+.personal-name h1::after,.brand h2::after{content:'';display:block;width:66%;height:2px;margin:0 auto 7px;background:linear-gradient(90deg,transparent,#e9c27d,transparent)}
+.english-name{text-align:center;font-size:clamp(27px,3.1vw,43px);letter-spacing:.025em;color:#d4eaf1}
+.brand{justify-content:center}.brand h2{text-align:center;font-size:clamp(24px,2.7vw,36px)}.brand .en{text-align:center}
+.actions{justify-content:center}.button{border-radius:12px}.primary{box-shadow:0 4px 22px #dfb77729}.secondary{border-color:#9ecbdb55}
+.details{grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);gap:18px;margin-top:18px}
+.panel{background:linear-gradient(145deg,#071a29f5,#09283cf2);border:1px solid #80b9d05c;border-radius:22px;box-shadow:0 18px 46px #0007}
+.panel h2{font-family:'Naskh Display',serif;font-size:29px;color:#f4e6c8}
+.contacts .contact-list li{border:1px solid #80b9d02e;border-radius:13px;background:#09283b94;margin:7px 0;padding:0 10px}
+.icon{background:linear-gradient(145deg,#194865,#0b2b40);border-color:#92c9e45c;color:#efd095;box-shadow:inset 0 1px #ffffff1a}
+.whatsapp{border:1px solid #6fd6b345;background:#143f3e;color:#d2f9ed}
+.qr-paper{width:min(100%,245px);padding:8px;border:2px solid #efd095;border-radius:14px;box-shadow:0 0 30px #3f96c342}
+.qr-caption{margin-top:14px}.utility{color:#d8e8ef}
+@media(max-width:680px){.page{width:calc(100% - 24px);padding-block:16px 28px}.hero,.details{grid-template-columns:1fr}.hero{min-height:0}.company{border-inline-end:0;border-bottom:1px solid #dfbd7770}.company,.identity{padding:22px 18px}.portrait{flex-direction:column}.personal-name h1{white-space:normal;font-size:clamp(34px,9vw,54px)}.details{gap:12px}.company-links{grid-template-columns:repeat(2,minmax(0,1fr))}.contacts,.qr-panel{grid-column:auto;grid-row:auto}.panel{padding:18px}}

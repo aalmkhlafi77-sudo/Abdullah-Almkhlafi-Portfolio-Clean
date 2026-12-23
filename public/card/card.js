@@ -61,7 +61,7 @@
   if (!context) return;
   context.fillStyle = '#fff';
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.fillStyle = '#000';
+  context.fillStyle = '#092b42';
   for (let row = 0; row < modules; row++) {
     for (let col = 0; col < modules; col++) {
       if (pageQr.isDark(row, col)) {
@@ -83,7 +83,7 @@
     image.src = isPage ? pageImage : contactImage;
     image.alt = isPage ? 'رمز QR لفتح البطاقة على الويب' : 'رمز QR لبيانات جهة الاتصال';
     download.href = image.src;
-    download.download = isPage ? 'abdullah-card-qr.png' : 'abdullah-contact-qr.png';
+    download.download = isPage ? 'abdullah-card-qr.png' : 'abdullah-contact-qr.svg';
     qrCaption.textContent = isPage ? 'امسح الرمز لفتح البطاقة.' : 'امسح الرمز لقراءة بيانات جهة الاتصال.';
     qrCaptionEn.textContent = isPage ? 'Scan to open the card.' : 'Scan to read the contact details.';
     showPage.setAttribute('aria-pressed', String(isPage));
