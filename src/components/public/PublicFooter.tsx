@@ -132,7 +132,7 @@ export const PublicFooter: React.FC = () => {
 
             {/* Socials & Copyright */}
             <div className="flex flex-col sm:flex-row items-center gap-6 text-xs">
-              <div className="flex items-center gap-3 relative">
+              <div className="flex flex-wrap justify-center items-center gap-3 relative">
                 {socialLinks.map((link) => (
                   <div 
                     key={link.id} 

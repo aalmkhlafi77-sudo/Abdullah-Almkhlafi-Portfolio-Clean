@@ -37,11 +37,12 @@ export function AppearanceSettings() {
       <h3 className="font-bold">حركة الهيرو عند التمرير</h3>
       <Toggle label="تثبيت الهيرو وتمرير الأقسام فوقه" checked={appearance.stickyHero} onChange={stickyHero => change({ stickyHero })} />
       <Toggle label="تطبيق التثبيت على الجوال أيضًا" checked={appearance.stickyHeroMobile} disabled={!appearance.stickyHero} onChange={stickyHeroMobile => change({ stickyHeroMobile })} />
-      <Toggle label="إظهار خلفية الهيرو بين البطاقات مع تلاشي المقدمة" checked={glass.enabled} disabled={!appearance.stickyHero} onChange={enabled => patch({ enabled })} />
-      {appearance.stickyHero && glass.enabled && <>
+      <Toggle label="إظهار خلفية الهيرو بين البطاقات مع تلاشي المقدمة" checked={glass.enabled} onChange={enabled => patch({ enabled })} />
+      {glass.enabled && <Toggle label="بطاقات زجاجية بتنسيق معرض العقارات" checked={glass.cinematic} onChange={cinematic => patch({ cinematic })} />}
+      {glass.enabled && <>
         <Toggle label="استمرار حركة الخلفية بعد تلاشي المقدمة" checked={glass.animate} onChange={animate => patch({ animate })} />
         <div className="grid gap-4 sm:grid-cols-2">
-          {([['dim', 'تعتيم الخلفية', 0, 80, '%'], ['blur', 'ضبابية الخلفية', 0, 10, 'px'], ['cardOpacity', 'عتامة البطاقات', 60, 100, '%'], ['cardBlur', 'ضبابية زجاج البطاقات', 0, 24, 'px']] as const).map(([key, label, min, max, unit]) =>
+          {([['dim', 'تعتيم الخلفية', 0, 80, '%'], ['blur', 'ضبابية الخلفية', 0, 10, 'px'], [glass.cinematic ? 'cinemaOpacity' : 'cardOpacity', 'عتامة البطاقات', glass.cinematic ? 0 : 60, 100, '%'], [glass.cinematic ? 'cinemaBlur' : 'cardBlur', 'ضبابية زجاج البطاقات', 0, 24, 'px']] as const).map(([key, label, min, max, unit]) =>
             <label key={key} className="text-sm">{label} <b dir="ltr">{glass[key]}{unit}</b>
               <input type="range" className="block w-full accent-[#C5A059]" dir="ltr" min={min} max={max} value={glass[key]} onChange={e => patch({ [key]: Number(e.target.value) })} />
             </label>)}

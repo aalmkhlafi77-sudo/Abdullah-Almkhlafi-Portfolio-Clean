@@ -86,14 +86,14 @@ export const PublicHeader: React.FC = () => {
           href={navLinks[0]?.href || "#public-view-container"}
           onClick={e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}
           id="header-brand-logo"
-          className="flex items-center gap-3 group cursor-pointer shrink-0"
+          className="flex items-center gap-2 group cursor-pointer min-w-0 max-w-[65%] xl:max-w-[17%]"
         >
           {profile.useImageLogo && profile.logoUrl ? (
             <div className="relative flex items-center justify-center rounded-xl overflow-hidden border border-[#C5A059]/30 bg-[#121212]/80 p-0.5 shadow-sm transition-transform group-hover:scale-105 shrink-0">
               <img 
                 src={profile.logoUrl} 
                 alt={profile.name || "Brand Logo"} 
-                className="w-auto object-contain rounded-lg"
+                className="w-auto max-w-16 object-contain rounded-lg"
                 style={{ height: `${profile.logoHeight || 38}px`, maxHeight: '44px' }}
                 referrerPolicy="no-referrer"
               />
@@ -109,8 +109,8 @@ export const PublicHeader: React.FC = () => {
             </div>
           )}
 
-          <div className="flex flex-col text-right">
-            <span className="font-bold text-base sm:text-lg tracking-tight transition-colors group-hover:text-[#C5A059] font-serif-display whitespace-nowrap">
+          <div className="flex flex-col text-right min-w-0">
+            <span className="font-bold text-base sm:text-lg tracking-tight transition-colors group-hover:text-[#C5A059] font-serif-display truncate">
               {profile.name}
             </span>
             <span className="text-[10px] sm:text-[11px] text-[#8C867D] dark:text-[#9C9589] -mt-0.5 tracking-wider font-medium uppercase truncate max-w-[150px] sm:max-w-none">
@@ -120,7 +120,7 @@ export const PublicHeader: React.FC = () => {
         </a>
 
         {/* Center: Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+        <nav className="hidden xl:flex items-center gap-1">
           {navLinks.map((link) => {
             const isActive = activeSection === link.id;
             return (
@@ -128,7 +128,7 @@ export const PublicHeader: React.FC = () => {
                 key={link.href}
                 href={link.href}
                 onClick={e => { if (link.section === 'hero') { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}
-                className={`relative px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all ${
+                className={`relative px-2 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all ${
                   isActive
                     ? theme === 'dark' 
                       ? 'text-[#C5A059] bg-[#C5A059]/15 font-bold' 
@@ -148,7 +148,7 @@ export const PublicHeader: React.FC = () => {
         </nav>
 
         {/* Left Side: Actions & Discreet Admin Portal Indicator */}
-        <div className="hidden sm:flex items-center gap-2 sm:gap-2.5">
+        <div className="hidden xl:flex items-center gap-2">
           
           {/* CV Download / View Button */}
           <button
@@ -219,7 +219,7 @@ export const PublicHeader: React.FC = () => {
         </div>
 
         {/* Mobile Hamburger Button */}
-        <div className="flex sm:hidden items-center gap-2">
+        <div className="flex xl:hidden shrink-0 items-center gap-2">
           <button
             onClick={toggleTheme}
             className={`p-2 rounded-lg border ${
@@ -243,7 +243,7 @@ export const PublicHeader: React.FC = () => {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className={`sm:hidden border-b px-4 py-5 space-y-3 shadow-2xl ${
+        <div className={`xl:hidden max-h-[70dvh] overflow-y-auto border-b px-4 py-5 space-y-3 shadow-2xl ${
           theme === 'dark' ? 'bg-[#1A1917] border-[#282622]' : 'bg-[#F9F7F2] border-[#E5E0D8]'
         }`}>
           <div className="flex flex-col gap-1">

@@ -5,7 +5,7 @@ import type { ProjectImageDisplay, ProjectItem } from '../../types';
 export function ProjectCardImage({ project, display, children }: { project: Pick<ProjectItem, 'imageUrl' | 'title' | 'category'>; display: ProjectImageDisplay; children?: React.ReactNode }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const available = Boolean(project.imageUrl && failedUrl !== project.imageUrl);
-  return <div className="relative isolate overflow-hidden bg-[#0F0E0C]" style={{ aspectRatio: display.ratio.replace(':', '/') }}>
+  return <div className="project-media relative isolate overflow-hidden bg-[#0F0E0C]" style={{ aspectRatio: display.ratio.replace(':', '/') }}>
     {available && display.background === 'blur' && <img src={project.imageUrl} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 z-0 h-full w-full object-cover blur-xl opacity-30 scale-110 pointer-events-none" />}
     {available ? <img src={project.imageUrl} alt={project.title} loading="lazy" onError={() => setFailedUrl(project.imageUrl)}
       className="absolute inset-0 z-10 h-full w-full transition-transform duration-300 pointer-events-none"

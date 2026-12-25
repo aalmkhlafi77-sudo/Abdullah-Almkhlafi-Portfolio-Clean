@@ -4,6 +4,9 @@ export interface HeroGlass {
   enabled: boolean;
   dim: number;
   blur: number;
+  cinematic: boolean;
+  cinemaOpacity: number;
+  cinemaBlur: number;
   cardOpacity: number;
   cardBlur: number;
   animate: boolean;
@@ -19,6 +22,9 @@ export function readGlass(input?: Partial<HeroGlass>): HeroGlass {
     enabled: input?.enabled !== false,
     dim: range(input?.dim, 30, 80),
     blur: range(input?.blur, 2, 10),
+    cinematic: input?.cinematic !== false,
+    cinemaOpacity: range(input?.cinemaOpacity, 25, 100),
+    cinemaBlur: range(input?.cinemaBlur, 0, 24),
     cardOpacity: range(input?.cardOpacity, 85, 100, 60),
     cardBlur: range(input?.cardBlur, 12, 24),
     animate: input?.animate !== false,

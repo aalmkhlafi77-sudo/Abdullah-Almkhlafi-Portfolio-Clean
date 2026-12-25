@@ -66,3 +66,14 @@ test('fade waits for the last part of a tall hero and finishes before full cover
   assert.equal(revealProgress(500, 900, 100), 1);
   assert.equal(revealProgress(-5000, 900, 100), 1);
 });
+
+test('cinematic cards retain the classic settings when switching finishes', () => {
+  const glass = readGlass({ cardOpacity: 82, cardBlur: 11 });
+  assert.equal(glass.cinematic, true);
+  assert.equal(glass.cinemaOpacity, 25);
+  assert.equal(glass.cinemaBlur, 0);
+  const classic = readGlass({ ...glass, cinematic: false, cinemaOpacity: 0 });
+  assert.equal(classic.cardOpacity, 82);
+  assert.equal(classic.cardBlur, 11);
+  assert.equal(classic.cinemaOpacity, 0);
+});

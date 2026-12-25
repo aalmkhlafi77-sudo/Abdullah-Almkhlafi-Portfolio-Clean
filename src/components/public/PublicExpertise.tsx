@@ -605,7 +605,7 @@ export const PublicExpertise: React.FC<PublicExpertiseProps> = ({
         </div>
 
         {/* Search & Filter Toolbar */}
-        <div className="mb-10 p-5 rounded-2xl bg-[#FFFFFF] dark:bg-[#161616] border border-[#E5E0D8] dark:border-white/10 artistic-shadow-sm dark:shadow-lg transition-colors duration-300">
+        <div className="glass-card mb-10 p-4 sm:p-5 rounded-2xl bg-[#FFFFFF] dark:bg-[#161616] border border-[#E5E0D8] dark:border-white/10 artistic-shadow-sm dark:shadow-lg transition-colors duration-300">
           <ServicesSearchFilter
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}

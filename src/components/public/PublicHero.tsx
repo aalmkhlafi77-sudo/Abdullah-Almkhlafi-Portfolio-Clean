@@ -300,11 +300,11 @@ export const PublicHero: React.FC<PublicHeroProps> = ({
 
             {/* Social Channels Row */}
             <MotionLeft immediate delay={0.4} distance={-30}>
-              <div className="pt-4 flex items-center gap-3">
+              <div className="pt-4 flex flex-wrap items-center gap-3">
                 <span className={`text-xs font-medium ${theme === 'dark' ? 'text-[#8E877D]' : 'text-[#8C867D]'}`}>
                   تابعني:
                 </span>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {[
                     { id: 'github', url: profile.socials?.github, icon: <Github className="w-4 h-4" />, label: 'GitHub', hoverColor: 'hover:text-black dark:hover:text-white hover:scale-110' },
                     { id: 'facebook', url: profile.socials?.facebook, icon: <Facebook className="w-4 h-4" />, label: 'Facebook', hoverColor: 'hover:text-[#1877F2] hover:scale-110' },
@@ -341,7 +341,7 @@ export const PublicHero: React.FC<PublicHeroProps> = ({
             
             <MotionLeft immediate delay={0.25} distance={-50} className="w-full flex flex-col items-center">
               {/* Visual Silhouette or Photo Portrait with Gold Halo */}
-              <div className={`relative ${outerSizeClass} flex items-center justify-center group animate-soft-pulse`}>
+              <div className={`relative max-w-full max-h-[calc(100vw-2rem)] ${outerSizeClass} flex items-center justify-center group animate-soft-pulse`}>
                 {/* Outer Golden Aura Ring */}
                 <div 
                   className={`absolute inset-0 ${avatarShapeClass} border transition-all duration-700 group-hover:scale-105 animate-soft-glow`}
@@ -361,7 +361,7 @@ export const PublicHero: React.FC<PublicHeroProps> = ({
 
                 {/* Inner Avatar Graphic or Real Photo */}
                 <div 
-                  className={`relative ${innerSizeClass} ${avatarShapeClass} overflow-hidden flex items-center justify-center shadow-lg border-2 group/avatar`}
+                  className={`relative max-w-[92%] max-h-[92%] ${innerSizeClass} ${avatarShapeClass} overflow-hidden flex items-center justify-center shadow-lg border-2 group/avatar`}
                   style={{
                     background: theme === 'dark'
                       ? 'radial-gradient(circle at 35% 35%, #24221E 0%, #1A1917 70%, #121212 100%)'
@@ -509,6 +509,7 @@ export const PublicHero: React.FC<PublicHeroProps> = ({
                   className="h-full"
                 >
                   <div
+                    data-glass-card=""
                     id={`metric-card-${item.id}`}
                     style={metricCardCustomStyle}
                     className={`h-full p-4 rounded-2xl border transition-all duration-300 hover:scale-[1.02] ${
