@@ -167,7 +167,7 @@ export const PublicArticles: React.FC<PublicArticlesProps> = ({
               <div
                 id={`article-card-${article.id}`}
                 onClick={() => setSelectedArticle(article)}
-                style={cardCustomStyle}
+                data-glass-card="" style={cardCustomStyle}
                 className={`h-full group cursor-pointer rounded-3xl border overflow-hidden transition-all duration-300 ${
                   isLiveEditMode ? '' : 'hover:-translate-y-1.5'
                 } flex flex-col justify-between ${

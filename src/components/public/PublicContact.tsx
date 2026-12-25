@@ -167,7 +167,7 @@ export const PublicContact: React.FC<PublicContactProps> = ({
                 target="_blank"
                 rel="noreferrer"
                 id="contact-whatsapp-direct-card"
-                style={cardCustomStyle}
+                data-glass-card="" style={cardCustomStyle}
                 className={`flex items-center gap-4 p-4 rounded-2xl border transition-all hover:scale-[1.02] ${
                   !style?.cardBackground ? (
                     theme === 'dark'
@@ -196,7 +196,7 @@ export const PublicContact: React.FC<PublicContactProps> = ({
               <a
                 href={`mailto:${profile.email}`}
                 id="contact-email-direct-card"
-                style={cardCustomStyle}
+                data-glass-card="" style={cardCustomStyle}
                 className={`flex items-center gap-4 p-4 rounded-2xl border transition-all hover:scale-[1.02] ${
                   !style?.cardBackground ? (
                     theme === 'dark'
@@ -222,7 +222,7 @@ export const PublicContact: React.FC<PublicContactProps> = ({
 
               {/* Location Card */}
               <div 
-                style={cardCustomStyle}
+                data-glass-card="" style={cardCustomStyle}
                 className={`flex items-center gap-4 p-4 rounded-2xl border ${
                   !style?.cardBackground ? (
                     theme === 'dark'
@@ -251,7 +251,7 @@ export const PublicContact: React.FC<PublicContactProps> = ({
           {/* Left Column: Interactive Contact Form */}
           <MotionLeft distance={-50} delay={0.15} className="lg:col-span-7">
             <div 
-              style={cardCustomStyle}
+              data-glass-card="" style={cardCustomStyle}
               className={`p-6 sm:p-10 rounded-3xl border shadow-xl ${
                 !style?.cardBackground ? (
                   theme === 'dark'

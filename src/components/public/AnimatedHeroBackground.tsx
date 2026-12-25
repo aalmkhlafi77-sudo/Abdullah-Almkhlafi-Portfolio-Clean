@@ -5,10 +5,11 @@ import { NeuralCoreCanvas } from './NeuralCoreCanvas';
 import { AIForestCanvas } from './AIForestCanvas';
 
 interface AnimatedHeroBackgroundProps {
+  paused?: boolean;
   overrideConfig?: HeroConfig;
 }
 
-export const AnimatedHeroBackground: React.FC<AnimatedHeroBackgroundProps> = ({ overrideConfig }) => {
+export const AnimatedHeroBackground: React.FC<AnimatedHeroBackgroundProps> = ({ overrideConfig, paused }) => {
   const { heroConfig: globalConfig, theme } = useApp();
   const config = overrideConfig || globalConfig;
 
@@ -54,7 +55,7 @@ export const AnimatedHeroBackground: React.FC<AnimatedHeroBackgroundProps> = ({ 
 
   return (
     <div 
-      className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0"
+      className={`absolute inset-0 pointer-events-none overflow-hidden select-none z-0 ${paused ? 'hero-paused' : ''}`}
       style={{
         filter: blurAmount > 0 ? `blur(${blurAmount}px)` : 'none'
       }}
@@ -75,7 +76,7 @@ export const AnimatedHeroBackground: React.FC<AnimatedHeroBackgroundProps> = ({ 
       />
 
       {/* AI Forest Animated Canvas */}
-      {preset === 'ai_forest' && (
+      {!paused && preset === 'ai_forest' && (
         <AIForestCanvas 
           speedMultiplier={animationSpeed} 
           glowIntensity={lightingIntensity}
@@ -84,7 +85,7 @@ export const AnimatedHeroBackground: React.FC<AnimatedHeroBackgroundProps> = ({ 
       )}
 
       {/* Neural Core Animated Canvas */}
-      {(preset === 'neural_core' || preset === 'ai_matrix') && (
+      {!paused && (preset === 'neural_core' || preset === 'ai_matrix') && (
         <NeuralCoreCanvas 
           speedMultiplier={animationSpeed} 
           glowIntensity={lightingIntensity}

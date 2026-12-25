@@ -1,3 +1,4 @@
+import { foregroundSections, readGlass, type HeroGlass } from '../../lib/heroGlass';
 import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { expertiseChildren, getSiteAppearance, siteSections, defaultProjectImage, resolveProjectImage } from '../../lib/siteAppearance';
@@ -16,6 +17,8 @@ export function AppearanceSettings() {
   const { profile, updateProfile, showcaseBarConfig, updateShowcaseBarConfig, projects, updateProject } = useApp();
   const appearance = getSiteAppearance(profile);
   const change = (updates: Partial<SiteAppearance>) => updateProfile({ siteAppearance: { ...appearance, ...updates } });
+  const glass = readGlass(appearance.glass);
+  const patch = (updates: Partial<HeroGlass>) => change({ glass: { ...glass, ...updates } });
   return <div className="space-y-6">
     <div>
       <h3 className="text-lg font-bold">التحكم في ظهور أقسام الصفحة</h3>
@@ -34,6 +37,26 @@ export function AppearanceSettings() {
       <h3 className="font-bold">حركة الهيرو عند التمرير</h3>
       <Toggle label="تثبيت الهيرو وتمرير الأقسام فوقه" checked={appearance.stickyHero} onChange={stickyHero => change({ stickyHero })} />
       <Toggle label="تطبيق التثبيت على الجوال أيضًا" checked={appearance.stickyHeroMobile} disabled={!appearance.stickyHero} onChange={stickyHeroMobile => change({ stickyHeroMobile })} />
+      <Toggle label="إظهار خلفية الهيرو بين البطاقات مع تلاشي المقدمة" checked={glass.enabled} disabled={!appearance.stickyHero} onChange={enabled => patch({ enabled })} />
+      {appearance.stickyHero && glass.enabled && <>
+        <Toggle label="استمرار حركة الخلفية بعد تلاشي المقدمة" checked={glass.animate} onChange={animate => patch({ animate })} />
+        <div className="grid gap-4 sm:grid-cols-2">
+          {([['dim', 'تعتيم الخلفية', 0, 80, '%'], ['blur', 'ضبابية الخلفية', 0, 10, 'px'], ['cardOpacity', 'عتامة البطاقات', 60, 100, '%'], ['cardBlur', 'ضبابية زجاج البطاقات', 0, 24, 'px']] as const).map(([key, label, min, max, unit]) =>
+            <label key={key} className="text-sm">{label} <b dir="ltr">{glass[key]}{unit}</b>
+              <input type="range" className="block w-full accent-[#C5A059]" dir="ltr" min={min} max={max} value={glass[key]} onChange={e => patch({ [key]: Number(e.target.value) })} />
+            </label>)}
+        </div>
+        <details className="rounded-xl border border-current/10 p-3">
+          <summary className="cursor-pointer font-bold text-sm">شفافية خلفية كل قسم</summary>
+          <div className="grid gap-4 sm:grid-cols-2 mt-4">
+            {foregroundSections.map(key => <label key={key} className="text-sm">
+              {siteSections.find(([id]) => id === key)?.[1]} <b dir="ltr">{100 - glass.sectionOpacity[key]}%</b>
+              <input type="range" dir="ltr" className="block w-full accent-[#C5A059]" value={100 - glass.sectionOpacity[key]} onChange={e => patch({ sectionOpacity: { ...glass.sectionOpacity, [key]: 100 - Number(e.target.value) } })} />
+            </label>)}
+          </div>
+        </details>
+        <button type="button" className="text-xs underline" onClick={() => change({ glass: readGlass() })}>استعادة إعدادات الزجاج الافتراضية</button>
+      </>}
     </div>
     <div className="space-y-3 border-t border-current/10 pt-5">
       <h3 className="font-bold">إعدادات صور معرض الأعمال (الافتراضية)</h3>

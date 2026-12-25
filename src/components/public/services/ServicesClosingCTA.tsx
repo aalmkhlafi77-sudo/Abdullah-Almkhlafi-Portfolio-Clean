@@ -28,7 +28,7 @@ export const ServicesClosingCTA: React.FC = () => {
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Main Box Card */}
-        <div className="bg-[#FFFFFF] dark:bg-[#181818] border border-[#C5A059]/30 rounded-3xl p-8 sm:p-12 md:p-16 artistic-shadow-md dark:shadow-2xl relative">
+        <div className="glass-card bg-[#FFFFFF] dark:bg-[#181818] border border-[#C5A059]/30 rounded-3xl p-8 sm:p-12 md:p-16 artistic-shadow-md dark:shadow-2xl relative">
           <MotionLeft immediate delay={0.1} distance={-20}>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#C5A059]/15 border border-[#C5A059]/40 text-[#8F6E30] dark:text-[#C5A059] text-xs font-bold mb-6">
               <Sparkles className="w-3.5 h-3.5" />

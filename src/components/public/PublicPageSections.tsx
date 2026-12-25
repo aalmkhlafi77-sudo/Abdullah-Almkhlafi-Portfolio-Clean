@@ -1,3 +1,4 @@
+import { foregroundSections, readGlass, revealProgress } from '../../lib/heroGlass';
 import React, { useEffect, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { getSiteAppearance, isSectionVisible } from '../../lib/siteAppearance';
@@ -18,7 +19,8 @@ export function PublicPageSections() {
   const heroRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const [covered, setCovered] = useState(false);
-  const hasContent = (['expertise', 'projects', 'articles', 'quote', 'contact', 'footer'] as const).some(visible);
+  const hasContent = foregroundSections.some(visible);
+  const glass = readGlass(appearance.glass);
   const sticky = appearance.stickyHero && hasContent && visible('hero');
 
   useEffect(() => {
@@ -29,15 +31,23 @@ export function PublicPageSections() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const header = document.getElementById('public-header');
     const bar = document.getElementById('top-global-bar');
-    const sync = () => {
+    let frame = 0;
+    const paint = () => {
+      frame = 0;
       const enabled = !reduced.matches && (desktop.matches || appearance.stickyHeroMobile);
-      const headerHeight = (header?.offsetHeight || 0) + (bar?.offsetHeight || 0);
-      // A tall hero first scrolls normally until its bottom is visible, then sticks.
-      hero.style.setProperty('--hero-sticky-top', `${Math.min(headerHeight, window.innerHeight - hero.offsetHeight)}px`);
-      const rect = hero.getBoundingClientRect();
-      const next = content.getBoundingClientRect();
-      setCovered(enabled && next.top <= Math.max(rect.top, headerHeight) && next.bottom >= rect.bottom);
+      const inset = (header?.offsetHeight || 0) + (bar?.offsetHeight || 0);
+      const height = window.innerHeight;
+      const top = content.getBoundingClientRect().top;
+      const progress = enabled && glass.enabled ? revealProgress(top, height, inset) : 0;
+      hero.style.setProperty('--hero-sticky-top', `${Math.min(inset, height - hero.offsetHeight)}px`);
+      hero.style.setProperty('--hero-inset', `${inset}px`);
+      hero.style.setProperty('--hero-fade', String(1 - progress));
+      hero.style.setProperty('--hero-dim', String(progress * glass.dim / 100));
+      hero.style.setProperty('--hero-blur', `${progress * glass.blur}px`);
+      content.classList.toggle('glass-content', enabled && glass.enabled);
+      setCovered(enabled && (glass.enabled ? progress >= 1 : top <= inset));
     };
+    const sync = () => { if (!frame) frame = requestAnimationFrame(paint); };
     sync();
     const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(sync) : undefined;
     [hero, content, header, bar].forEach(el => { if (el) observer?.observe(el); });
@@ -46,20 +56,27 @@ export function PublicPageSections() {
     desktop.addEventListener('change', sync);
     reduced.addEventListener('change', sync);
     return () => {
+      if (frame) cancelAnimationFrame(frame);
+      content.classList.remove('glass-content');
+      for (const name of ['sticky-top', 'inset', 'fade', 'dim', 'blur']) hero.style.removeProperty('--hero-' + name);
       observer?.disconnect();
       window.removeEventListener('scroll', sync);
       window.removeEventListener('resize', sync);
       desktop.removeEventListener('change', sync);
       reduced.removeEventListener('change', sync);
     };
-  }, [sticky, appearance.stickyHeroMobile, appearance.sections.header, isAuthenticated]);
+  }, [sticky, glass.enabled, glass.dim, glass.blur, appearance.stickyHeroMobile, appearance.sections.header, isAuthenticated]);
 
   return <>
     {visible('header') && <PublicHeader />}
-    {visible('hero') && <div ref={heroRef} className={`relative z-0 ${sticky ? (appearance.stickyHeroMobile ? 'portfolio-sticky-hero portfolio-sticky-mobile' : 'portfolio-sticky-hero') : ''}`} style={{ visibility: sticky && covered ? 'hidden' : undefined }} inert={sticky && covered ? true : undefined}>
-      <PublicHero backgroundPaused={sticky && covered} />
+    {visible('hero') && <div ref={heroRef} className={`relative z-0 ${sticky ? (appearance.stickyHeroMobile ? 'portfolio-sticky-hero portfolio-sticky-mobile' : 'portfolio-sticky-hero') : ''}`} style={{ visibility: sticky && covered && !glass.enabled ? 'hidden' : undefined }} inert={sticky && covered ? true : undefined}>
+      <PublicHero backgroundPaused={sticky && covered && (!glass.enabled || !glass.animate)} />
     </div>}
-    {hasContent && <div ref={contentRef} className={`relative z-10 ${theme === 'dark' ? 'bg-[#121212]' : 'bg-[#F9F7F2]'}`}>
+    {hasContent && <div ref={contentRef} style={{
+      '--glass-card': glass.cardOpacity / 100,
+      '--glass-blur': glass.cardBlur + 'px',
+      ...Object.fromEntries(foregroundSections.map(key => ['--glass-' + key, glass.sectionOpacity[key] / 100])),
+    } as React.CSSProperties} className={`relative z-10 ${theme === 'dark' ? 'bg-[#121212]' : 'bg-[#F9F7F2]'}`}>
       {visible('expertise') && <PublicExpertise />}
       {visible('projects') && <PublicProjects />}
       {visible('articles') && <PublicArticles />}

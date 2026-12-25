@@ -203,7 +203,7 @@ export const PublicProjects: React.FC<PublicProjectsProps> = ({
               >
                 <div
                   id={`project-card-${project.id}`}
-                  style={cardCustomStyle}
+                  data-glass-card="" style={cardCustomStyle}
                   className={`h-full group relative rounded-3xl border overflow-hidden transition-all duration-300 ease-out ${
                     isLiveEditMode ? '' : 'hover:-translate-y-2 hover:scale-[1.018]'
                   } flex flex-col ${

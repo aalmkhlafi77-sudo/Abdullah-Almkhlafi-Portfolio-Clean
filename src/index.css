@@ -341,3 +341,48 @@
     }
   }
 }
+
+/* Only the public sticky scene receives these variables. Builder previews keep their own styles. */
+.portfolio-sticky-hero #hero {
+  min-height: max(92vh, calc(100dvh - var(--hero-inset, 100dvh)));
+}
+.portfolio-sticky-hero #about {
+  opacity: var(--hero-fade, 1);
+}
+.portfolio-sticky-hero .hero-scene {
+  filter: blur(var(--hero-blur, 0px));
+}
+.portfolio-sticky-hero .hero-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: black;
+  opacity: var(--hero-dim, 0);
+}
+.hero-paused *, .hero-paused *::before, .hero-paused *::after {
+  animation-play-state: paused !important;
+}
+.glass-content {
+  --panel-rgb: 249 247 242;
+  --card-rgb: 255 255 255;
+  background: transparent;
+  display: flow-root;
+}
+.dark .glass-content, [data-theme="dark"] .glass-content {
+  --panel-rgb: 18 18 18;
+  --card-rgb: 26 25 23;
+}
+.glass-content > #expertise { --panel-alpha: var(--glass-expertise); }
+.glass-content > #projects { --panel-alpha: var(--glass-projects); }
+.glass-content > #articles { --panel-alpha: var(--glass-articles); }
+.glass-content > #quote { --panel-alpha: var(--glass-quote); }
+.glass-content > #contact { --panel-alpha: var(--glass-contact); }
+.glass-content > #public-footer { --panel-alpha: var(--glass-footer); }
+.glass-content > :is(section, footer) {
+  background: rgb(var(--panel-rgb) / var(--panel-alpha, 0));
+}
+.glass-content :is(.glass-card, [data-glass-card]) {
+  background: rgb(var(--card-rgb) / var(--glass-card));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+}

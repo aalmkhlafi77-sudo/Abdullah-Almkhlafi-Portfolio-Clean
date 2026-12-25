@@ -1,3 +1,4 @@
+import { readGlass } from './heroGlass';
 import type { ProfileData, ProjectItem, ProjectImageDisplay, SiteAppearance, SiteSection } from '../types';
 
 export const siteSections = [
@@ -46,6 +47,7 @@ export function getSiteAppearance(profile: Pick<ProfileData, 'siteAppearance'>):
   const value = profile.siteAppearance;
   return {
     sections: Object.fromEntries(siteSections.map(([key]) => [key, value?.sections?.[key] !== false])) as Record<SiteSection, boolean>,
+    glass: readGlass(value?.glass),
     stickyHero: value?.stickyHero !== false,
     stickyHeroMobile: value?.stickyHeroMobile === true,
     projectImage: normalizeProjectImage(value?.projectImage),
