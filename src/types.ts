@@ -3,7 +3,27 @@ export type ActiveView = 'public' | 'builder' | 'studio';
 export type StudioTab = 'articles' | 'photo_editor' | 'media_library';
 export type DeviceMode = 'desktop' | 'tablet' | 'mobile';
 
+export type SiteSection = 'header' | 'hero' | 'metrics' | 'expertise' | 'servicesHero' | 'brandVideo' | 'servicesDirectory' | 'integratedSolutions' | 'methodology' | 'relatedProjects' | 'servicesCta' | 'projects' | 'articles' | 'quote' | 'contact' | 'footer' | 'widgets';
+
+export interface ProjectImageDisplay {
+  fit: 'contain' | 'cover' | 'scale-down';
+  ratio: '16:9' | '4:3' | '1:1' | '3:2';
+  x: number;
+  y: number;
+  zoom: number;
+  background: 'blur' | 'solid';
+  showBadge: boolean;
+}
+
+export interface SiteAppearance {
+  sections: Record<SiteSection, boolean>;
+  stickyHero: boolean;
+  stickyHeroMobile: boolean;
+  projectImage: ProjectImageDisplay;
+}
+
 export interface ProfileData {
+  siteAppearance?: SiteAppearance;
   name: string;
   englishName: string;
   role: string;
@@ -141,6 +161,7 @@ export interface ProjectItem {
   published?: boolean;
   order?: number;
   imageFit?: 'cover' | 'contain';
+  imageDisplay?: Partial<ProjectImageDisplay>;
 }
 
 export interface ServiceItem {

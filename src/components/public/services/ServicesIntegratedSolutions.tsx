@@ -21,7 +21,7 @@ import { ProjectShowcaseBar } from '../ProjectShowcaseBar';
 import { ServiceInquiryModal } from './ServiceInquiryModal';
 
 export const ServicesIntegratedSolutions: React.FC = () => {
-  const { 
+  const { showcaseBarConfig,
     solutions, 
     addSolution, 
     updateSolution, 
@@ -211,7 +211,7 @@ export const ServicesIntegratedSolutions: React.FC = () => {
         </div>
 
         {/* Featured Applications & Platforms Showcase Bar (Moved here from hero) */}
-        <div className="mt-8 pt-8 border-t border-[#E5E0D8] dark:border-white/10">
+        {showcaseBarConfig.enabled &&         <div className="mt-8 pt-8 border-t border-[#E5E0D8] dark:border-white/10">
           <div className="mb-6">
             <span className="text-xs font-bold text-[#8F6E30] dark:text-[#C5A059] tracking-wider uppercase block mb-1">
               منصات وأنظمة مطورة
@@ -225,7 +225,7 @@ export const ServicesIntegratedSolutions: React.FC = () => {
           </div>
 
           <ProjectShowcaseBar />
-        </div>
+        </div>}
       </div>
 
       {selectedSolutionForInquiry && (

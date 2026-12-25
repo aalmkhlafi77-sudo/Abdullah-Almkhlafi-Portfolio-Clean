@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { isSectionVisible, publicNavLinks } from '../../lib/siteAppearance';
 import { useApp } from '../../context/AppContext';
 import { ArrowLeft, Menu, X, Sun, Moon, FileText, Settings, Lock } from 'lucide-react';
 
@@ -46,7 +47,7 @@ export const PublicHeader: React.FC = () => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 15);
 
-      const sections = ['hero', 'about', 'expertise', 'integrated-solutions', 'projects', 'articles', 'contact'];
+      const sections = ['contact', 'articles', 'projects', 'integrated-solutions', 'expertise', 'hero'];
       for (const sectionId of sections) {
         const el = document.getElementById(sectionId);
         if (el) {
@@ -59,18 +60,13 @@ export const PublicHeader: React.FC = () => {
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [profile.siteAppearance]);
 
-  const navLinks = [
-    { id: 'hero', label: 'الرئيسية', href: '#hero' },
-    { id: 'about', label: 'نبذة عني', href: '#about' },
-    { id: 'expertise', label: 'الخدمات والحلول', href: '#expertise' },
-    { id: 'projects', label: 'أعمالي', href: '#projects' },
-    { id: 'articles', label: 'المقالات', href: '#articles' },
-    { id: 'contact', label: 'تواصل معي', href: '#contact' },
-  ];
+  const navLinks = publicNavLinks.filter(link => isSectionVisible(profile, link.section));
+  const projectVisible = isSectionVisible(profile, 'projects');
 
   return (
     <header 
@@ -87,7 +83,8 @@ export const PublicHeader: React.FC = () => {
         
         {/* Brand Logo / Monogram */}
         <a 
-          href="#hero" 
+          href={navLinks[0]?.href || "#public-view-container"}
+          onClick={e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}
           id="header-brand-logo"
           className="flex items-center gap-3 group cursor-pointer shrink-0"
         >
@@ -130,6 +127,7 @@ export const PublicHeader: React.FC = () => {
               <a
                 key={link.href}
                 href={link.href}
+                onClick={e => { if (link.section === 'hero') { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}
                 className={`relative px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all ${
                   isActive
                     ? theme === 'dark' 
@@ -205,7 +203,7 @@ export const PublicHeader: React.FC = () => {
           </button>
 
           {/* Portfolio Anchor CTA */}
-          <a
+          {projectVisible && <a
             id="header-cta-btn"
             href="#projects"
             className="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all group border shadow-xs whitespace-nowrap"
@@ -217,7 +215,7 @@ export const PublicHeader: React.FC = () => {
           >
             <span className="font-semibold">استعرض أعمالي</span>
             <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-          </a>
+          </a>}
         </div>
 
         {/* Mobile Hamburger Button */}
@@ -255,7 +253,7 @@ export const PublicHeader: React.FC = () => {
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={e => { setMobileMenuOpen(false); if (link.section === 'hero') { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}
                   className={`px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                     isActive 
                       ? 'bg-[#C5A059]/20 text-[#C5A059] font-bold' 
@@ -304,14 +302,14 @@ export const PublicHeader: React.FC = () => {
               )}
             </button>
 
-            <a
+            {projectVisible && <a
               href="#projects"
               onClick={() => setMobileMenuOpen(false)}
               className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#C5A059] text-[#121212] font-bold text-sm"
             >
               <span>استعرض أعمالي</span>
               <ArrowLeft className="w-4 h-4" />
-            </a>
+            </a>}
           </div>
         </div>
       )}

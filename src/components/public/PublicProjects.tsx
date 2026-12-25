@@ -1,4 +1,7 @@
 import React, { useState } from 'react';
+import { resolveProjectImage } from '../../lib/siteAppearance';
+import { ProjectCardImage } from './ProjectCardImage';
+import { ProjectImageControls } from '../common/ProjectImageControls';
 import { useApp } from '../../context/AppContext';
 import { ProjectItem, BuilderElement } from '../../types';
 import { ProjectDetailModal } from './ProjectDetailModal';
@@ -30,7 +33,7 @@ export const PublicProjects: React.FC<PublicProjectsProps> = ({
   layout,
   style 
 }) => {
-  const { projects, theme, updateProject, isLiveEditMode } = useApp();
+  const { profile, projects, theme, updateProject, isLiveEditMode } = useApp();
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>('الكل');
 
@@ -189,6 +192,7 @@ export const PublicProjects: React.FC<PublicProjectsProps> = ({
           {visibleProjects.map((project, idx) => {
             const projectUrl = (project.externalUrl || project.link || project.videoUrl || '').trim();
             const videoInfo = getVideoEmbedInfo(projectUrl);
+            const display = resolveProjectImage(profile, project);
 
             return (
               <MotionLeft
@@ -217,37 +221,15 @@ export const PublicProjects: React.FC<PublicProjectsProps> = ({
                   <DirectImageEditor
                     currentImageUrl={project.imageUrl}
                     onImageChange={(newUrl) => updateProject(project.id, { imageUrl: newUrl })}
-                    fitMode={project.imageFit || 'contain'}
-                    onFitModeChange={(newFit) => updateProject(project.id, { imageFit: newFit })}
+                    customPreview={<ProjectCardImage project={project} display={display} />}
+                    extraControls={<div className="space-y-3"><ProjectImageControls value={display} onChange={updates => updateProject(project.id, { imageDisplay: { ...project.imageDisplay, ...updates } })} /><button type="button" className="text-xs text-[#C5A059] underline" onClick={() => updateProject(project.id, { imageDisplay: undefined, imageFit: undefined })}>استخدام الإعدادات العامة</button></div>}
                     label="استبدال صورة المشروع"
                     badgePosition="bottom-right"
                   >
-                    <div 
-                      className="relative aspect-video overflow-hidden bg-[#0F0E0C] cursor-pointer flex items-center justify-center"
-                      onClick={() => setSelectedProject(project)}
-                    >
-                      {/* Ambient Glowing Background (Eliminates empty gaps elegantly matching image colors) */}
-                      <img
-                        src={project.imageUrl}
-                        alt=""
-                        aria-hidden="true"
-                        className="absolute inset-0 w-full h-full object-cover filter blur-xl opacity-30 scale-110 pointer-events-none"
-                      />
-
-                      {/* Foreground Image - Complete and Uncropped */}
-                      <img
-                        src={project.imageUrl}
-                        alt={project.title}
-                        className={`relative z-10 max-h-full max-w-full w-auto h-auto ${
-                          project.imageFit === 'cover' ? 'w-full h-full object-cover' : 'object-contain p-1'
-                        } transition-transform duration-500 ease-out ${
-                          isLiveEditMode ? '' : 'group-hover:scale-105'
-                        }`}
-                        loading="lazy"
-                      />
-                    
+                    <div className="relative cursor-pointer" onClick={() => setSelectedProject(project)}>
+                      <ProjectCardImage project={project} display={display}>
                     {/* Glassmorphism Frosted Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#121212]/90 via-[#121212]/40 to-[#121212]/15 backdrop-blur-[3px] opacity-0 group-hover:opacity-100 transition-all duration-400 ease-out flex items-center justify-center p-4">
+                    <div className="absolute inset-0 z-20 bg-gradient-to-t from-[#121212]/90 via-[#121212]/40 to-[#121212]/15 backdrop-blur-[3px] opacity-0 group-hover:opacity-100 transition-all duration-400 ease-out flex items-center justify-center p-4">
                       <div className="flex items-center gap-2.5 px-4 py-2 rounded-2xl backdrop-blur-md bg-[#121212]/80 border border-[#C5A059]/50 text-[#F9F7F2] font-bold text-xs shadow-xl transform translate-y-3 group-hover:translate-y-0 transition-all duration-300 ease-out">
                         <span className="p-1 rounded-lg bg-[#C5A059] text-[#121212]">
                           {videoInfo.isVideo ? <Play className="w-3.5 h-3.5 fill-current" /> : <Eye className="w-3.5 h-3.5" />}
@@ -265,7 +247,7 @@ export const PublicProjects: React.FC<PublicProjectsProps> = ({
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="absolute top-3 left-3 p-2 rounded-xl backdrop-blur-md bg-[#121212]/85 hover:bg-[#C5A059] text-[#DFCA9B] hover:text-[#121212] border border-[#C5A059]/40 shadow-md transition-all duration-300 hover:scale-110 z-20 flex items-center gap-1 cursor-pointer"
+                        className="absolute top-3 left-3 p-2 rounded-xl backdrop-blur-md bg-[#121212]/85 hover:bg-[#C5A059] text-[#DFCA9B] hover:text-[#121212] border border-[#C5A059]/40 shadow-md transition-all duration-300 hover:scale-110 z-30 flex items-center gap-1 cursor-pointer"
                         title={videoInfo.isVideo ? 'تشغيل الفيديو مباشرة في نافذة جديدة' : 'فتح الرابط الخارجي مباشرة'}
                       >
                         {videoInfo.isVideo ? (
@@ -276,11 +258,8 @@ export const PublicProjects: React.FC<PublicProjectsProps> = ({
                       </a>
                     )}
 
-                    {/* Floating Glassmorphic Category Badge */}
-                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wide backdrop-blur-md bg-[#121212]/75 text-[#E8D4A8] border border-[#C5A059]/40 shadow-sm transition-opacity duration-300 pointer-events-none">
-                      {project.category}
+                      </ProjectCardImage>
                     </div>
-                  </div>
                 </DirectImageEditor>
 
                   {/* Card Body */}

@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { resolveProjectImage } from '../../lib/siteAppearance';
+import { ProjectImageControls } from '../common/ProjectImageControls';
 import { useApp } from '../../context/AppContext';
 import { optimizeImage } from '../../utils/imageOptimizer';
 import { getVideoEmbedInfo } from '../../utils/mediaUtils';
@@ -1909,6 +1911,13 @@ export const VisualPageBuilder: React.FC = () => {
                                   />
                                 </div>
 
+                                <details className="rounded-xl border border-current/10 p-2">
+                                  <summary className="cursor-pointer text-xs font-bold">طريقة عرض الصورة</summary>
+                                  <div className="mt-2 space-y-2">
+                                    <ProjectImageControls value={resolveProjectImage(profile, proj)} onChange={updates => updateProject(proj.id, { imageDisplay: { ...proj.imageDisplay, ...updates } })} />
+                                    <button type="button" className="text-xs text-[#C5A059] underline" onClick={() => updateProject(proj.id, { imageDisplay: undefined, imageFit: undefined })}>استخدام الإعدادات العامة</button>
+                                  </div>
+                                </details>
                                 {/* Category & Year */}
                                 <div className="grid grid-cols-2 gap-2">
                                   <div>

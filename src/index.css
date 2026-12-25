@@ -327,3 +327,17 @@
 
 
 
+
+/* The content that follows is an opaque foreground; the hero stays underneath it. */
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-sticky-hero.portfolio-sticky-mobile {
+    position: sticky;
+    top: var(--hero-sticky-top, 0px);
+  }
+  @media (min-width: 768px) {
+    .portfolio-sticky-hero {
+      position: sticky;
+      top: var(--hero-sticky-top, 0px);
+    }
+  }
+}

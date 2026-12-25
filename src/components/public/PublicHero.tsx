@@ -1,4 +1,5 @@
 import React from 'react';
+import { isSectionVisible } from '../../lib/siteAppearance';
 import { useApp } from '../../context/AppContext';
 import { 
   ArrowLeft, 
@@ -29,6 +30,7 @@ import {
 } from '../../utils/typography';
 
 interface PublicHeroProps {
+  backgroundPaused?: boolean;
   title?: string;
   subtitle?: string;
   description?: string;
@@ -38,6 +40,7 @@ interface PublicHeroProps {
 }
 
 export const PublicHero: React.FC<PublicHeroProps> = ({ 
+  backgroundPaused = false,
   title, 
   subtitle, 
   description, 
@@ -170,7 +173,7 @@ export const PublicHero: React.FC<PublicHeroProps> = ({
       }`}
     >
       {/* Smooth Dynamic Tech & AI Animated Background */}
-      <AnimatedHeroBackground />
+      {!backgroundPaused && <AnimatedHeroBackground />}
 
       <div className={`relative z-10 ${maxWidthClass} mx-auto px-4 sm:px-6 lg:px-8 w-full mt-4 sm:mt-12`} id="about">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -245,7 +248,7 @@ export const PublicHero: React.FC<PublicHeroProps> = ({
             {/* CTA Action Buttons */}
             <MotionLeft immediate delay={0.3} distance={-40}>
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
-                <a
+                {isSectionVisible(profile, 'projects') && <a
                   id="hero-explore-works-btn"
                   href="#projects"
                   className="flex items-center gap-2.5 px-6 py-3.5 font-bold text-sm sm:text-base transition-all group shadow-xs border"
@@ -259,9 +262,9 @@ export const PublicHero: React.FC<PublicHeroProps> = ({
                 >
                   <span>{heroButtonText || 'استعرض أعمالي'}</span>
                   <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-                </a>
+                </a>}
 
-                <a
+                {isSectionVisible(profile, 'contact') && <a
                   id="hero-contact-btn"
                   href="#contact"
                   className={`flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base border transition-all ${
@@ -272,7 +275,7 @@ export const PublicHero: React.FC<PublicHeroProps> = ({
                 >
                   <Mail className="w-4 h-4 text-[#C5A059]" />
                   <span>تواصل معي</span>
-                </a>
+                </a>}
 
                 {isAuthenticated && (
                   <button
@@ -494,7 +497,7 @@ export const PublicHero: React.FC<PublicHeroProps> = ({
             </MotionLeft>
 
             {/* Metrics Quad-Grid */}
-            <div className="w-full mt-8 grid grid-cols-2 gap-3 sm:gap-4">
+            {isSectionVisible(profile, 'metrics') && <div className="w-full mt-8 grid grid-cols-2 gap-3 sm:gap-4">
               {metrics.map((item, idx) => (
                 <MotionLeft
                   key={item.id}
@@ -546,7 +549,7 @@ export const PublicHero: React.FC<PublicHeroProps> = ({
                   </div>
                 </MotionLeft>
               ))}
-            </div>
+            </div>}
 
           </div>
 
