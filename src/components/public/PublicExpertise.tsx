@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { isSectionVisible } from '../../lib/siteAppearance';
 import { useApp } from '../../context/AppContext';
 import { ServiceItem, BuilderElement } from '../../types';
 import { ServicesHero } from './services/ServicesHero';
@@ -46,7 +47,7 @@ export const PublicExpertise: React.FC<PublicExpertiseProps> = ({
   layout,
   style
 }) => {
-  const { 
+  const { profile,
     services, 
     addService, 
     isAuthenticated, 
@@ -208,10 +209,10 @@ export const PublicExpertise: React.FC<PublicExpertiseProps> = ({
   return (
     <section id="expertise" className="w-full bg-[#F9F7F2] text-[#121212] dark:bg-[#121212] dark:text-[#F9F7F2] relative transition-colors duration-300 selection:bg-[#C5A059]/30 selection:text-inherit" dir="rtl">
       {/* 1. Services Hero Section */}
-      <ServicesHero />
+      {isSectionVisible(profile, 'servicesHero') && <ServicesHero />}
 
       {/* Glass Video Container Slot (Continuous looping video with polished glass frame & YouTube support) */}
-      <div
+      {isSectionVisible(profile, 'brandVideo') &&       <div
         className={`max-w-5xl mx-auto px-4 sm:px-6 my-8 sm:my-12 transition-all ${isAdmin && isLiveEditMode && selectedLiveElementId === 'animated-brand-icon' ? 'ring-2 ring-[#C5A059] rounded-[30px] p-1 bg-[#C5A059]/10' : ''}`}
         data-editor-target="animated-brand-icon"
         data-edit-mode={isAdmin && isLiveEditMode ? "true" : "false"}
@@ -576,10 +577,10 @@ export const PublicExpertise: React.FC<PublicExpertiseProps> = ({
             </div>
           </div>
         )}
-      </div>
+      </div>}
 
       {/* 2. Main Services Directory Container */}
-      <section className="services-directory max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      {isSectionVisible(profile, 'servicesDirectory') && <section className="services-directory max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {/* Section Header with Quick Add for Admin */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
@@ -629,19 +630,19 @@ export const PublicExpertise: React.FC<PublicExpertiseProps> = ({
             setIsInquiryModalOpen(true);
           }}
         />
-      </section>
+      </section>}
 
       {/* 3. Integrated Solutions Section (Includes Showcase Platforms) */}
-      <ServicesIntegratedSolutions />
+      {isSectionVisible(profile, 'integratedSolutions') && <ServicesIntegratedSolutions />}
 
       {/* 4. Methodology Workflow Section (5 Stages) */}
-      <ServicesMethodology />
+      {isSectionVisible(profile, 'methodology') && <ServicesMethodology />}
 
       {/* 5. Related Projects & Execution Case Studies */}
-      <ServicesRelatedProjects />
+      {isSectionVisible(profile, 'relatedProjects') && <ServicesRelatedProjects />}
 
       {/* 6. Closing High-Impact CTA Section */}
-      <ServicesClosingCTA />
+      {isSectionVisible(profile, 'servicesCta') && <ServicesClosingCTA />}
 
       {/* Modals & Slide-over Panels */}
       <ServiceDetailModal

@@ -89,9 +89,9 @@ interface AppContextType {
   setPendingViewAfterAuth: (view: ActiveView | null) => void;
   showSettingsModal: boolean;
   setShowSettingsModal: (show: boolean) => void;
-  settingsModalTab: 'profile' | 'hero' | 'showcase' | 'services' | 'icons' | 'security' | 'backup';
-  setSettingsModalTab: (tab: 'profile' | 'hero' | 'showcase' | 'services' | 'icons' | 'security' | 'backup') => void;
-  openSettingsModal: (tab?: 'profile' | 'hero' | 'showcase' | 'services' | 'icons' | 'security' | 'backup') => void;
+  settingsModalTab: 'profile' | 'appearance' | 'hero' | 'showcase' | 'services' | 'icons' | 'security' | 'backup';
+  setSettingsModalTab: (tab: 'profile' | 'appearance' | 'hero' | 'showcase' | 'services' | 'icons' | 'security' | 'backup') => void;
+  openSettingsModal: (tab?: 'profile' | 'appearance' | 'hero' | 'showcase' | 'services' | 'icons' | 'security' | 'backup') => void;
   showProfileModal: boolean;
   setShowProfileModal: (show: boolean) => void;
   showIconLibraryModal: boolean;
@@ -407,13 +407,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setDraftStatus('unsaved');
   };
   const [showSettingsModal, setShowSettingsModal] = useState<boolean>(false);
-  const [settingsModalTab, setSettingsModalTab] = useState<'profile' | 'hero' | 'showcase' | 'services' | 'icons' | 'security' | 'backup'>('hero');
+  const [settingsModalTab, setSettingsModalTab] = useState<'profile' | 'appearance' | 'hero' | 'showcase' | 'services' | 'icons' | 'security' | 'backup'>('hero');
   const [pendingActionAfterAuth, setPendingActionAfterAuth] = useState<{
     type: 'settings' | 'profile' | 'showcase' | 'iconLibrary';
-    tab?: 'profile' | 'hero' | 'showcase' | 'services' | 'icons' | 'security' | 'backup';
+    tab?: 'profile' | 'appearance' | 'hero' | 'showcase' | 'services' | 'icons' | 'security' | 'backup';
   } | null>(null);
 
-  const openSettingsModal = (tab: 'profile' | 'hero' | 'showcase' | 'services' | 'icons' | 'security' | 'backup' = 'hero') => {
+  const openSettingsModal = (tab: 'profile' | 'appearance' | 'hero' | 'showcase' | 'services' | 'icons' | 'security' | 'backup' = 'hero') => {
     setSettingsModalTab(tab);
     if (!isAuthenticated) {
       setPendingActionAfterAuth({ type: 'settings', tab });

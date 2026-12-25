@@ -3,16 +3,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import { AppProvider, useApp } from './context/AppContext';
 import { TopGlobalBar } from './components/common/TopGlobalBar';
 import { ToastContainer } from './components/ui/ToastContainer';
-import { PublicHeader } from './components/public/PublicHeader';
-import { PublicHero } from './components/public/PublicHero';
-import { PublicExpertise } from './components/public/PublicExpertise';
-import { PublicProjects } from './components/public/PublicProjects';
-import { PublicArticles } from './components/public/PublicArticles';
-import { PublicQuote } from './components/public/PublicQuote';
-import { PublicContact } from './components/public/PublicContact';
-import { PublicFooter } from './components/public/PublicFooter';
-import { FloatingWidgets } from './components/public/FloatingWidgets';
 import { UnifiedPropertiesSidebar } from './components/public/services/UnifiedPropertiesSidebar';
+import { PublicPageSections } from './components/public/PublicPageSections';
 import { GlobalModals } from './components/common/GlobalModals';
 
 const VisualPageBuilder = React.lazy(() => import('./components/builder/VisualPageBuilder').then((module) => ({ default: module.VisualPageBuilder })));
@@ -69,15 +61,7 @@ const MainContent: React.FC = () => {
                 isLiveSidebarActive ? 'lg:ml-96' : 'lg:ml-0'
               }`}
             >
-              <PublicHeader />
-              <PublicHero />
-              <PublicExpertise />
-              <PublicProjects />
-              <PublicArticles />
-              <PublicQuote />
-              <PublicContact />
-              <PublicFooter />
-              <FloatingWidgets />
+              <PublicPageSections />
             </motion.main>
 
             {/* Properties Inspector Sidebar */}

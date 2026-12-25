@@ -47,12 +47,13 @@ import { AnimatedHeroBackground } from '../public/AnimatedHeroBackground';
 import { ServicesManageTab } from './ServicesManageTab';
 import { ICON_PRESET_COLLECTIONS } from './IconPresets';
 import { IconRenderer } from '../ui/IconRenderer';
+import { AppearanceSettings } from './AppearanceSettings';
 import { BackupImportCard } from './BackupImportCard';
 
 interface SettingsModalProps {
   isOpen: boolean;
   onClose: () => void;
-  defaultTab?: 'profile' | 'hero' | 'showcase' | 'services' | 'icons' | 'security' | 'backup';
+  defaultTab?: 'profile' | 'appearance' | 'hero' | 'showcase' | 'services' | 'icons' | 'security' | 'backup';
 }
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, defaultTab }) => {
@@ -90,7 +91,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, d
     notify
   } = useApp();
 
-  const [activeTab, setActiveTab] = useState<'profile' | 'hero' | 'showcase' | 'services' | 'icons' | 'security' | 'backup'>(() => {
+  const [activeTab, setActiveTab] = useState<'profile' | 'appearance' | 'hero' | 'showcase' | 'services' | 'icons' | 'security' | 'backup'>(() => {
     return defaultTab || settingsModalTab || 'hero';
   });
 
@@ -101,7 +102,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, d
     }
   }, [isOpen, defaultTab, settingsModalTab]);
 
-  const handleTabChange = (tab: 'profile' | 'hero' | 'showcase' | 'services' | 'icons' | 'security' | 'backup') => {
+  const handleTabChange = (tab: 'profile' | 'appearance' | 'hero' | 'showcase' | 'services' | 'icons' | 'security' | 'backup') => {
     setActiveTab(tab);
     setSettingsModalTab(tab);
   };
@@ -458,6 +459,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, d
                       : 'bg-[#FFFFFF] border-[#E5E0D8] text-[#121212] hover:border-[#C5A059]'
                   }`}
                 >
+                  <option value="appearance">أقسام الصفحة والمظهر</option>
                   <option value="profile">👤 1. الهوية والملف الشخصي والسيرة المهنية</option>
                   <option value="hero">🎨 2. أنيميشن وإضاءة مشهد الهيرو</option>
                   <option value="showcase">🚀 3. شريط المنصات والتطبيقات الذكية</option>
@@ -470,12 +472,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, d
             </div>
 
             <span className="text-[11px] text-[#8E877D] hidden md:inline">
-              مرتبة منطقياً في 6 أقسام رئيسية لمنع التداخل والعشوائية
+              إعدادات إدارة الموقع
             </span>
           </div>
 
           {/* Quick-Jump Category Tab Pills */}
           <div className="flex items-center gap-1.5 text-xs font-semibold overflow-x-auto no-scrollbar pt-1">
+            <button type="button" onClick={() => handleTabChange('appearance')} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl shrink-0 cursor-pointer ${activeTab === 'appearance' ? 'bg-[#C5A059] text-[#121212] font-bold' : 'text-[#8E877D] hover:text-[#C5A059]'}`}>
+              <Layers className="w-3.5 h-3.5" /> أقسام الصفحة والمظهر
+            </button>
             {/* 1. Profile & Bio */}
             <button
               onClick={() => handleTabChange('profile')}
@@ -562,6 +567,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, d
           {/* ========================================================
               CATEGORY 1: PROFILE & IDENTITY
              ======================================================== */}
+          {activeTab === 'appearance' && <AppearanceSettings />}
           {activeTab === 'profile' && (
             <form onSubmit={handleSaveProfile} className="space-y-6">
               

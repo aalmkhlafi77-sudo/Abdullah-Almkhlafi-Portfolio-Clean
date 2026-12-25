@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useApp } from '../../context/AppContext';
 import { optimizeImage } from '../../utils/mediaUtils';
 import { 
@@ -20,6 +21,8 @@ interface DirectImageEditorProps {
   className?: string;
   badgePosition?: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left' | 'center';
   suggestedPresets?: Array<{ label: string; url: string }>;
+  customPreview?: React.ReactNode;
+  extraControls?: React.ReactNode;
   fitMode?: 'contain' | 'cover';
   onFitModeChange?: (fit: 'contain' | 'cover') => void;
 }
@@ -55,6 +58,8 @@ export const DirectImageEditor: React.FC<DirectImageEditorProps> = ({
   className = 'relative group/img-editor',
   badgePosition = 'bottom-right',
   suggestedPresets = DEFAULT_PRESETS,
+  customPreview,
+  extraControls,
   fitMode = 'contain',
   onFitModeChange
 }) => {
@@ -170,9 +175,9 @@ export const DirectImageEditor: React.FC<DirectImageEditorProps> = ({
       )}
 
       {/* In-Place Image Management Modal */}
-      {showModal && (
+      {showModal && createPortal(
         <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-fade-in"
+          className="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-fade-in"
           dir="rtl"
           onClick={(e) => {
             e.stopPropagation();
@@ -180,7 +185,7 @@ export const DirectImageEditor: React.FC<DirectImageEditorProps> = ({
           }}
         >
           <div 
-            className="relative w-full max-w-lg bg-[#181818] border border-[#C5A059]/40 rounded-3xl p-6 shadow-2xl text-white space-y-5"
+            className="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto bg-[#181818] border border-[#C5A059]/40 rounded-3xl p-6 shadow-2xl text-white space-y-5"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
@@ -204,7 +209,7 @@ export const DirectImageEditor: React.FC<DirectImageEditorProps> = ({
             </div>
 
             {/* Current Image Preview - Full Uncropped View with Ambient Background */}
-            {currentImageUrl && (
+            {customPreview || (currentImageUrl && (
               <div className="space-y-3">
                 <div className="relative aspect-video rounded-2xl overflow-hidden bg-[#0F0E0C] border border-white/10 flex items-center justify-center">
                   {/* Ambient Glow */}
@@ -259,7 +264,8 @@ export const DirectImageEditor: React.FC<DirectImageEditorProps> = ({
                   </div>
                 )}
               </div>
-            )}
+            ))}
+            {extraControls}
 
             {/* Option 1: File Upload from Computer */}
             <div>
@@ -343,7 +349,7 @@ export const DirectImageEditor: React.FC<DirectImageEditorProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </div>, document.body
       )}
     </div>
   );

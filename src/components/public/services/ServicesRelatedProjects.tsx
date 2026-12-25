@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { resolveProjectImage } from '../../../lib/siteAppearance';
+import { ProjectCardImage } from '../ProjectCardImage';
 import { useApp } from '../../../context/AppContext';
 import { ProjectItem } from '../../../types';
 import { 
@@ -12,7 +14,7 @@ import {
 import { MotionLeft } from '../../common/MotionLeft';
 
 export const ServicesRelatedProjects: React.FC = () => {
-  const { projects } = useApp();
+  const { profile, projects } = useApp();
   const [activeDomainFilter, setActiveDomainFilter] = useState<string>('all');
 
   // Extract unique project categories
@@ -84,32 +86,7 @@ export const ServicesRelatedProjects: React.FC = () => {
             >
               <div className="h-full w-full bg-[#FFFFFF] dark:bg-[#181818] hover:bg-[#FAF8F5] dark:hover:bg-[#1A1A1A] border border-[#E5E0D8] dark:border-white/10 hover:border-[#C5A059]/40 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 group artistic-shadow-sm dark:shadow-lg">
                 {/* Project Image Banner */}
-                {project.imageUrl && (
-                  <div className="relative h-48 w-full overflow-hidden bg-[#0F0E0C] flex items-center justify-center">
-                    {/* Ambient Glow */}
-                    <img
-                      src={project.imageUrl}
-                      alt=""
-                      aria-hidden="true"
-                      referrerPolicy="no-referrer"
-                      className="absolute inset-0 w-full h-full object-cover filter blur-xl opacity-30 scale-110 pointer-events-none"
-                    />
-                    {/* Uncropped Foreground Image */}
-                    <img
-                      src={project.imageUrl}
-                      alt={project.title}
-                      referrerPolicy="no-referrer"
-                      className={`relative z-10 max-h-full max-w-full w-auto h-auto ${
-                        project.imageFit === 'cover' ? 'w-full h-full object-cover' : 'object-contain p-1.5'
-                      } transition-transform duration-500 group-hover:scale-105`}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent z-15 pointer-events-none" />
-                    
-                    <span className="absolute top-3 right-3 text-[11px] font-bold px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md text-[#C5A059] border border-white/10 z-20">
-                      {project.category}
-                    </span>
-                  </div>
-                )}
+                <ProjectCardImage project={project} display={resolveProjectImage(profile, project)} />
 
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>

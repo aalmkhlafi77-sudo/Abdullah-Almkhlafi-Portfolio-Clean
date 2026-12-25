@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { publicNavLinks, isSectionVisible } from '../../lib/siteAppearance';
 import { useApp } from '../../context/AppContext';
 import { Github, Mail, Youtube, Facebook, Music2, Ghost, Linkedin, Twitter } from 'lucide-react';
 import { MotionLeft } from '../common/MotionLeft';
@@ -124,12 +125,9 @@ export const PublicFooter: React.FC = () => {
 
             {/* Quick links */}
             <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-medium">
-              <a href="#hero" className="hover:text-[#C5A059] transition-colors duration-200">الرئيسية</a>
-              <a href="#about" className="hover:text-[#C5A059] transition-colors duration-200">نبذة عني</a>
-              <a href="#projects" className="hover:text-[#C5A059] transition-colors duration-200">أعمالي</a>
-              <a href="#expertise" className="hover:text-[#C5A059] transition-colors duration-200">خبراتي</a>
-              <a href="#articles" className="hover:text-[#C5A059] transition-colors duration-200">المقالات</a>
-              <a href="#contact" className="hover:text-[#C5A059] transition-colors duration-200">تواصل معي</a>
+              {publicNavLinks.filter(link => isSectionVisible(profile, link.section)).map(link => (
+                <a key={link.id} href={link.href} onClick={e => { if (link.section === 'hero') { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }} className="hover:text-[#C5A059] transition-colors duration-200">{link.label}</a>
+              ))}
             </div>
 
             {/* Socials & Copyright */}

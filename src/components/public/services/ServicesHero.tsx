@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { isSectionVisible } from '../../../lib/siteAppearance';
 import { useApp } from '../../../context/AppContext';
 import { Sparkles, ArrowDown, Send, ShieldCheck, Layers, CheckCircle } from 'lucide-react';
 import { MotionLeft } from '../../common/MotionLeft';
@@ -77,7 +78,7 @@ export const ServicesHero: React.FC<ServicesHeroProps> = () => {
             <span>طلب استشارة أو خدمة</span>
           </button>
 
-          <button
+          {isSectionVisible(profile, 'integratedSolutions') &&           <button
             type="button"
             onClick={scrollToSolutions}
             className="px-6 py-3.5 rounded-xl bg-[#FFFFFF] dark:bg-white/5 hover:bg-[#FAF8F5] dark:hover:bg-white/10 border border-[#E5E0D8] dark:border-white/10 hover:border-[#C5A059]/40 text-[#121212] dark:text-white/90 font-medium text-sm sm:text-base transition-all flex items-center gap-2 backdrop-blur-sm cursor-pointer artistic-shadow-sm"
@@ -85,7 +86,7 @@ export const ServicesHero: React.FC<ServicesHeroProps> = () => {
             <Layers className="w-4 h-4 text-[#8F6E30] dark:text-[#C5A059]" />
             <span>استعراض الحلول المتكاملة</span>
             <ArrowDown className="w-3.5 h-3.5 opacity-60" />
-          </button>
+          </button>}
         </MotionLeft>
 
         {/* Trust Indicators Bar */}
