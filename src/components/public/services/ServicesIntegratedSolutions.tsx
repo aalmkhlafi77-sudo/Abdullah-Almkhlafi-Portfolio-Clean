@@ -69,7 +69,7 @@ export const ServicesIntegratedSolutions: React.FC = () => {
   return (
     <section id="integrated-solutions" className="w-full py-16 md:py-24 border-t border-[#E5E0D8] dark:border-white/5 relative transition-colors duration-300" dir="rtl">
       {/* Ambient background glow */}
-      <div className="absolute top-1/3 right-10 w-96 h-96 bg-[#C5A059]/5 blur-[100px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-1/3 right-10 w-96 max-w-[75%] h-96 bg-[#C5A059]/5 blur-[100px] rounded-full pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}

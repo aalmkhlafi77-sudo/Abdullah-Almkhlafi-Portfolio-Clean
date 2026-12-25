@@ -273,7 +273,7 @@ export const PublicProjects: React.FC<PublicProjectsProps> = ({
                       <h3 
                         onClick={() => setSelectedProject(project)}
                         style={{ color: style?.cardTextColor || undefined }}
-                        className="text-lg font-bold mb-2 cursor-pointer transition-colors group-hover:text-[#C5A059] line-clamp-1 font-serif-display"
+                        className="text-lg font-bold mb-2 cursor-pointer transition-colors group-hover:text-[#C5A059] line-clamp-2 font-serif-display"
                       >
                         {project.title}
                       </h3>
@@ -289,7 +289,7 @@ export const PublicProjects: React.FC<PublicProjectsProps> = ({
                     </div>
 
                     {/* Tech chips & Action Links */}
-                    <div className="pt-4 border-t border-[#E5E0D8] dark:border-[#282622] flex items-center justify-between gap-2">
+                    <div className="pt-4 border-t border-[#E5E0D8] dark:border-[#282622] flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         {project.tools.slice(0, 2).map((t, tIdx) => (
                           <span

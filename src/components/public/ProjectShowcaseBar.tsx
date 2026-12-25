@@ -75,11 +75,11 @@ export const ProjectShowcaseBar: React.FC<ProjectShowcaseBarProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Rectangular Container */}
-        <div className="glass-card relative rounded-3xl p-6 sm:p-8 border backdrop-blur-xl transition-all duration-300 bg-gradient-to-b from-[#FFFFFF]/95 to-[#FAF8F5]/95 border-[#E5E0D8] artistic-shadow-md dark:from-[#1A1917]/95 dark:to-[#151412]/95 dark:border-[#2E2B26] dark:shadow-2xl dark:shadow-black/40">
+        <div className="glass-card relative rounded-3xl p-3 sm:p-6 sm:p-8 border backdrop-blur-xl transition-all duration-300 bg-gradient-to-b from-[#FFFFFF]/95 to-[#FAF8F5]/95 border-[#E5E0D8] artistic-shadow-md dark:from-[#1A1917]/95 dark:to-[#151412]/95 dark:border-[#2E2B26] dark:shadow-2xl dark:shadow-black/40">
           
           {/* Subtle decorative glow */}
-          <div className="absolute top-0 right-1/4 w-72 h-24 bg-[#C5A059]/10 blur-3xl pointer-events-none rounded-full" />
-          <div className="absolute bottom-0 left-1/4 w-72 h-24 bg-[#C5A059]/5 blur-3xl pointer-events-none rounded-full" />
+          <div className="absolute top-0 right-1/4 w-72 max-w-[75%] h-24 bg-[#C5A059]/10 blur-3xl pointer-events-none rounded-full" />
+          <div className="absolute bottom-0 left-1/4 w-72 max-w-[75%] h-24 bg-[#C5A059]/5 blur-3xl pointer-events-none rounded-full" />
 
           {/* Bar Header with title, subtitle & quick management actions */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-5 border-b border-[#E5E0D8] dark:border-[#282622]">
@@ -187,7 +187,7 @@ export const ProjectShowcaseBar: React.FC<ProjectShowcaseBarProps> = ({
                   key={app.id}
                   {...cardProps}
                   id={`showcase-app-${app.id}`}
-                  className={`group relative flex flex-col p-4 rounded-2xl border transition-all duration-300 ${
+                  className={`glass-card group relative flex flex-col p-4 rounded-2xl border transition-all duration-300 ${
                     hasValidUrl ? 'hover:-translate-y-1 hover:shadow-lg hover:border-[#C5A059]/60 cursor-pointer' : 'cursor-default'
                   } bg-[#FFFFFF] ${hasValidUrl ? 'hover:bg-[#FAF8F5]' : ''} border-[#EAE6DF] artistic-shadow-sm dark:bg-[#151412]/80 ${
                     hasValidUrl ? 'dark:hover:bg-[#1E1D19] dark:hover:border-[#C5A059]/50' : ''
@@ -235,7 +235,7 @@ export const ProjectShowcaseBar: React.FC<ProjectShowcaseBarProps> = ({
                   )}
 
                   {/* Footer tags and status */}
-                  <div className="flex items-center justify-between pt-2.5 border-t border-[#EAE6DF] dark:border-[#262420] text-[10px] mt-auto">
+                  <div className="flex flex-wrap gap-2 items-center justify-between pt-2.5 border-t border-[#EAE6DF] dark:border-[#262420] text-[10px] mt-auto">
                     <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-medium ${
                       app.status === 'live'
                         ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20'

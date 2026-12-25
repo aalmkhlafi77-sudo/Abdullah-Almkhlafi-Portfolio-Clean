@@ -65,18 +65,24 @@ export function PublicPageSections() {
       desktop.removeEventListener('change', sync);
       reduced.removeEventListener('change', sync);
     };
-  }, [sticky, glass.enabled, glass.dim, glass.blur, appearance.stickyHeroMobile, appearance.sections.header, isAuthenticated]);
+  }, [sticky, theme, glass.cinematic, glass.enabled, glass.dim, glass.blur, appearance.stickyHeroMobile, appearance.sections.header, isAuthenticated]);
 
+  const cinema = glass.enabled && glass.cinematic;
+  const cinemaStyle = {
+    '--cinema-opacity': glass.cinemaOpacity / 100,
+    '--cinema-blur': glass.cinemaBlur + 'px',
+  } as React.CSSProperties;
   return <>
     {visible('header') && <PublicHeader />}
-    {visible('hero') && <div ref={heroRef} className={`relative z-0 ${sticky ? (appearance.stickyHeroMobile ? 'portfolio-sticky-hero portfolio-sticky-mobile' : 'portfolio-sticky-hero') : ''}`} style={{ visibility: sticky && covered && !glass.enabled ? 'hidden' : undefined }} inert={sticky && covered ? true : undefined}>
+    {visible('hero') && <div ref={heroRef} className={`relative z-0 ${cinema ? "cinema-cards" : ""} ${sticky ? (appearance.stickyHeroMobile ? 'portfolio-sticky-hero portfolio-sticky-mobile' : 'portfolio-sticky-hero') : ''}`} style={{ ...cinemaStyle, visibility: sticky && covered && !glass.enabled ? 'hidden' : undefined }} inert={sticky && covered ? true : undefined}>
       <PublicHero backgroundPaused={sticky && covered && (!glass.enabled || !glass.animate)} />
     </div>}
     {hasContent && <div ref={contentRef} style={{
+      ...cinemaStyle,
       '--glass-card': glass.cardOpacity / 100,
       '--glass-blur': glass.cardBlur + 'px',
       ...Object.fromEntries(foregroundSections.map(key => ['--glass-' + key, glass.sectionOpacity[key] / 100])),
-    } as React.CSSProperties} className={`relative z-10 ${theme === 'dark' ? 'bg-[#121212]' : 'bg-[#F9F7F2]'}`}>
+    } as React.CSSProperties} className={`relative z-10 ${cinema ? "cinema-cards" : ""} ${theme === 'dark' ? 'bg-[#121212]' : 'bg-[#F9F7F2]'}`}>
       {visible('expertise') && <PublicExpertise />}
       {visible('projects') && <PublicProjects />}
       {visible('articles') && <PublicArticles />}

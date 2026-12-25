@@ -65,11 +65,11 @@ export const ServicesSearchFilter: React.FC<ServicesSearchFilterProps> = ({
         </div>
 
         {/* Primary Type Tabs: الكل | قسم الاستشارات | الخدمات والتطوير */}
-        <div className="inline-flex p-1 bg-[#F0ECE1] dark:bg-[#161616] border border-[#E5E0D8] dark:border-white/10 rounded-xl self-start sm:self-center overflow-x-auto max-w-full">
+        <div className="flex flex-wrap gap-1 p-1 bg-[#F0ECE1] dark:bg-[#161616] border border-[#E5E0D8] dark:border-white/10 rounded-xl w-full md:w-auto self-center max-w-full">
           <button
             type="button"
             onClick={() => onTypeChange('all')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer ${
+            className={`flex flex-auto items-center justify-center gap-2 px-2 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
               activeType === 'all'
                 ? 'bg-[#C5A059] text-black shadow-md'
                 : 'text-[#5A554E] dark:text-white/70 hover:text-[#121212] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5'
@@ -86,7 +86,7 @@ export const ServicesSearchFilter: React.FC<ServicesSearchFilterProps> = ({
           <button
             type="button"
             onClick={() => onTypeChange('consulting')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer ${
+            className={`flex flex-auto items-center justify-center gap-2 px-2 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
               activeType === 'consulting'
                 ? 'bg-[#C5A059] text-black shadow-md'
                 : 'text-[#5A554E] dark:text-white/70 hover:text-[#121212] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5'
@@ -104,7 +104,7 @@ export const ServicesSearchFilter: React.FC<ServicesSearchFilterProps> = ({
           <button
             type="button"
             onClick={() => onTypeChange('service')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer ${
+            className={`flex flex-auto items-center justify-center gap-2 px-2 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
               activeType === 'service'
                 ? 'bg-[#C5A059] text-black shadow-md'
                 : 'text-[#5A554E] dark:text-white/70 hover:text-[#121212] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5'

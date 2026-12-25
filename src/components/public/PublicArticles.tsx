@@ -188,7 +188,7 @@ export const PublicArticles: React.FC<PublicArticlesProps> = ({
                     label="استبدال غلاف المقال"
                     badgePosition="bottom-right"
                   >
-                    <div className="relative aspect-video overflow-hidden bg-[#0F0E0C] flex items-center justify-center">
+                    <div className="project-media relative aspect-video overflow-hidden bg-[#0F0E0C] flex items-center justify-center">
                       {/* Ambient Glowing Background */}
                       <img
                         src={article.coverImage}

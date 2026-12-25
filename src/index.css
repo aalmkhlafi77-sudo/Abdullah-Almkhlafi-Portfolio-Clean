@@ -386,3 +386,72 @@
   -webkit-backdrop-filter: blur(var(--glass-blur));
   backdrop-filter: blur(var(--glass-blur));
 }
+
+/* Clear glass from Cinematic UI Showcase / realEstateCinema.css. */
+.cinema-cards {
+  --rim: inset 1px 1px 0 rgb(255 255 255 / 75%), inset 0 0 5px rgb(255 255 255 / 75%);
+}
+.cinema-cards :is(.glass-card, [data-glass-card]) {
+  min-inline-size: 0;
+  border: 1px solid rgb(255 255 255 / 35%);
+  background: rgb(255 255 255 / var(--cinema-opacity, .25));
+  box-shadow: var(--rim), 0 10px 26px rgb(0 0 0 / 15%);
+  -webkit-backdrop-filter: blur(var(--cinema-blur, 0px));
+  backdrop-filter: blur(var(--cinema-blur, 0px));
+}
+.cinema-cards .glass-card .glass-card {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+@media (hover: hover) {
+  .cinema-cards :is(.glass-card, [data-glass-card]):hover {
+    box-shadow: var(--rim), 0 0 18px rgb(255 255 255 / 40%), 0 10px 26px rgb(0 0 0 / 17%);
+  }
+}
+.cinema-cards .project-media {
+  margin: clamp(.8rem, 1.5vw, 1.25rem) clamp(.8rem, 1.5vw, 1.25rem) 0;
+  border-radius: .85rem;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 14%);
+}
+.cinema-cards :is([id^="project-card-"], [id^="article-card-"], #services-related-projects .glass-card) h3 {
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.6;
+  font-weight: 800;
+}
+.dark .cinema-cards :is(.glass-card, [data-glass-card]) :is(h3, h4, p) {
+  color: white;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 50%);
+}
+#public-view-container {
+  /* Clip only transient entry transforms, without creating a scroll container. */
+  overflow-x: clip;
+  overflow-wrap: anywhere;
+}
+#public-view-container :is(.grid, .flex) > :where(div, section, article) {
+  min-inline-size: 0;
+}
+@media (max-width: 639px) {
+  #public-view-container :is(.glass-card, [data-glass-card]) {
+    max-inline-size: 100%;
+  }
+  #public-view-container .project-media { margin-inline: .8rem; }
+}
+
+/* Keep the rim visible on phones when the sticky scene is disabled. */
+.cinema-cards:not(.glass-content) > :is(#expertise, #projects, #articles, #quote, #contact) {
+  background-image: radial-gradient(ellipse at 75% 25%, rgb(197 160 89 / 12%), transparent 62%),
+                    radial-gradient(ellipse at 20% 85%, rgb(73 135 167 / 14%), transparent 65%);
+}
+.cinema-cards .project-media > .rounded-full.pointer-events-none {
+  background: #ffb51b;
+  color: #191409;
+  border-radius: .5rem;
+  font-weight: 700;
+}
+.cinema-cards :is([id^="project-card-"], [id^="article-card-"]) .text-\[\#8E877D\] {
+  color: #514837;
+}
+.dark .cinema-cards :is([id^="project-card-"], [id^="article-card-"]) .text-\[\#8E877D\] {
+  color: #ffe4a4;
+}
