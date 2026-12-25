@@ -94,7 +94,7 @@ export const PublicQuote: React.FC<PublicQuoteProps> = ({
                   : 'bg-[#FFFFFF] border-[#E5E0D8] artistic-shadow-sm'
               ) : ''
             }`}
-            style={cardCustomStyle}
+            data-glass-card="" style={cardCustomStyle}
           >
             <div className={`w-12 h-12 rounded-2xl mx-auto mb-6 flex items-center justify-center border ${
               theme === 'dark'

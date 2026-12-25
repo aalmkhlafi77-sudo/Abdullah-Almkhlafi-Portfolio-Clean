@@ -124,7 +124,7 @@ export const ServicesIntegratedSolutions: React.FC = () => {
                 }}
                 className="w-full"
               >
-                <div className="h-full w-full bg-[#FFFFFF] dark:bg-[#181818] hover:bg-[#FAF8F5] dark:hover:bg-[#1A1A1A] border border-[#E5E0D8] dark:border-white/10 hover:border-[#C5A059]/50 rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 artistic-shadow-sm dark:shadow-xl group">
+                <div className="glass-card h-full w-full bg-[#FFFFFF] dark:bg-[#181818] hover:bg-[#FAF8F5] dark:hover:bg-[#1A1A1A] border border-[#E5E0D8] dark:border-white/10 hover:border-[#C5A059]/50 rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 artistic-shadow-sm dark:shadow-xl group">
                   <div>
                     {/* Top Row: Badge & Timeline */}
                     <div className="flex items-center justify-between gap-2 mb-4">

@@ -173,7 +173,9 @@ export const PublicHero: React.FC<PublicHeroProps> = ({
       }`}
     >
       {/* Smooth Dynamic Tech & AI Animated Background */}
-      {!backgroundPaused && <AnimatedHeroBackground />}
+      <div className="hero-scene absolute inset-0 pointer-events-none">
+        <AnimatedHeroBackground paused={backgroundPaused} />
+      </div>
 
       <div className={`relative z-10 ${maxWidthClass} mx-auto px-4 sm:px-6 lg:px-8 w-full mt-4 sm:mt-12`} id="about">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">

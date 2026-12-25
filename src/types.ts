@@ -16,6 +16,7 @@ export interface ProjectImageDisplay {
 }
 
 export interface SiteAppearance {
+  glass?: import('./lib/heroGlass').HeroGlass;
   sections: Record<SiteSection, boolean>;
   stickyHero: boolean;
   stickyHeroMobile: boolean;

@@ -100,7 +100,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
               }}
               className="w-full"
             >
-              <div className="h-full w-full bg-[#FFFFFF] dark:bg-[#181818] hover:bg-[#FAF8F5] dark:hover:bg-[#1C1C1C] border border-[#E5E0D8] dark:border-white/10 hover:border-[#C5A059]/40 rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between group artistic-shadow-sm dark:shadow-lg dark:hover:shadow-xl dark:hover:shadow-[#C5A059]/5">
+              <div className="glass-card h-full w-full bg-[#FFFFFF] dark:bg-[#181818] hover:bg-[#FAF8F5] dark:hover:bg-[#1C1C1C] border border-[#E5E0D8] dark:border-white/10 hover:border-[#C5A059]/40 rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between group artistic-shadow-sm dark:shadow-lg dark:hover:shadow-xl dark:hover:shadow-[#C5A059]/5">
                 {/* Top Row: Icon & Category Badges */}
                 <div>
                   <div className="flex items-start justify-between gap-3 mb-5">

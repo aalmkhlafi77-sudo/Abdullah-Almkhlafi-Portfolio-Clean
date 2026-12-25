@@ -86,7 +86,7 @@ export const ServicesMethodology: React.FC = () => {
                 distance={-20}
                 className="h-full flex"
               >
-                <div className="h-full w-full bg-[#FFFFFF] dark:bg-[#181818] border border-[#E5E0D8] dark:border-white/10 hover:border-[#C5A059]/40 rounded-2xl p-5 flex flex-col justify-between transition-all duration-300 group artistic-shadow-sm dark:shadow-lg dark:hover:shadow-xl">
+                <div className="glass-card h-full w-full bg-[#FFFFFF] dark:bg-[#181818] border border-[#E5E0D8] dark:border-white/10 hover:border-[#C5A059]/40 rounded-2xl p-5 flex flex-col justify-between transition-all duration-300 group artistic-shadow-sm dark:shadow-lg dark:hover:shadow-xl">
                   <div>
                     {/* Top: Number & Icon */}
                     <div className="flex items-center justify-between gap-2 mb-4">

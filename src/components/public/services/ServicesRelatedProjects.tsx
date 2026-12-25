@@ -84,7 +84,7 @@ export const ServicesRelatedProjects: React.FC = () => {
               distance={-20}
               className="h-full flex"
             >
-              <div className="h-full w-full bg-[#FFFFFF] dark:bg-[#181818] hover:bg-[#FAF8F5] dark:hover:bg-[#1A1A1A] border border-[#E5E0D8] dark:border-white/10 hover:border-[#C5A059]/40 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 group artistic-shadow-sm dark:shadow-lg">
+              <div className="glass-card h-full w-full bg-[#FFFFFF] dark:bg-[#181818] hover:bg-[#FAF8F5] dark:hover:bg-[#1A1A1A] border border-[#E5E0D8] dark:border-white/10 hover:border-[#C5A059]/40 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 group artistic-shadow-sm dark:shadow-lg">
                 {/* Project Image Banner */}
                 <ProjectCardImage project={project} display={resolveProjectImage(profile, project)} />
 

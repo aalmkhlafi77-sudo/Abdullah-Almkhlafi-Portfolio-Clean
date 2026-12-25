@@ -43,3 +43,26 @@ test('global image settings inherit with legacy and partial card overrides; valu
   assert.equal(resolveProjectImage(saved.profile, { imageDisplay: { x: 999 } }).x, 100);
   assert.equal(resolveProjectImage(saved.profile, {}).fit, 'cover');
 });
+
+import { readGlass, revealProgress } from './heroGlass.js';
+
+test('glass settings preserve zero values, independent panels and opt-outs across snapshots', () => {
+  const snapshot = createDefaultSnapshot();
+  const appearance = getSiteAppearance(snapshot.profile);
+  const glass = readGlass({ dim: 0, blur: 0, animate: false, cardOpacity: 100 });
+  glass.sectionOpacity.projects = 75;
+  snapshot.profile.siteAppearance = { ...appearance, glass };
+  const saved = getSiteAppearance(createPortfolioSnapshot(snapshot).profile);
+  assert.deepEqual(saved.glass, glass);
+  assert.equal(saved.glass?.sectionOpacity.articles, 0);
+  assert.equal(readGlass({ cardBlur: 200 }).cardBlur, 24);
+  assert.equal(readGlass({ enabled: false }).enabled, false);
+});
+
+test('fade waits for the last part of a tall hero and finishes before full coverage', () => {
+  assert.equal(revealProgress(1400, 900, 100), 0);
+  assert.equal(revealProgress(900, 900, 100), 0);
+  assert.equal(revealProgress(708, 900, 100), 0.5);
+  assert.equal(revealProgress(500, 900, 100), 1);
+  assert.equal(revealProgress(-5000, 900, 100), 1);
+});

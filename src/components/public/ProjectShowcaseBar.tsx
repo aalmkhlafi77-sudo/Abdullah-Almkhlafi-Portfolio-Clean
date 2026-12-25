@@ -75,7 +75,7 @@ export const ProjectShowcaseBar: React.FC<ProjectShowcaseBarProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Rectangular Container */}
-        <div className="relative rounded-3xl p-6 sm:p-8 border backdrop-blur-xl transition-all duration-300 bg-gradient-to-b from-[#FFFFFF]/95 to-[#FAF8F5]/95 border-[#E5E0D8] artistic-shadow-md dark:from-[#1A1917]/95 dark:to-[#151412]/95 dark:border-[#2E2B26] dark:shadow-2xl dark:shadow-black/40">
+        <div className="glass-card relative rounded-3xl p-6 sm:p-8 border backdrop-blur-xl transition-all duration-300 bg-gradient-to-b from-[#FFFFFF]/95 to-[#FAF8F5]/95 border-[#E5E0D8] artistic-shadow-md dark:from-[#1A1917]/95 dark:to-[#151412]/95 dark:border-[#2E2B26] dark:shadow-2xl dark:shadow-black/40">
           
           {/* Subtle decorative glow */}
           <div className="absolute top-0 right-1/4 w-72 h-24 bg-[#C5A059]/10 blur-3xl pointer-events-none rounded-full" />
